@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İletişim · Pafta</title>
-<meta name="description" content="Pafta ile iletişim: demo talebi ve sorular.">
-<link rel="stylesheet" href="css/temel.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=1">
+<title>İletişim · Vaziyet</title>
+<meta name="description" content="Vaziyet ile iletişim: demo talebi ve sorular.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/temel.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -20,8 +22,8 @@
 <section class="bolum"><div class="kap iki-sutun">
   <div class="metin">
     <h2>Bize yazın</h2>
-    <p style="margin-top:1rem">E-posta: merhaba@pafta.example</p>
-    <p class="kucuk-not" style="margin-top:1rem">Bu adres hayalidir. Pafta bir portföy çalışmasıdır; bu formdaki bilgiler hiçbir yere gönderilmez.</p>
+    <p style="margin-top:1rem">E-posta: merhaba@vaziyet.example</p>
+    <p class="kucuk-not" style="margin-top:1rem">Bu adres hayalidir. Vaziyet bir portföy çalışmasıdır; bu formdaki bilgiler hiçbir yere gönderilmez.</p>
   </div>
   <form class="form-izgara" id="iletisimFormu" novalidate>
     <label class="alan">Ad soyad<input name="ad" required minlength="2" maxlength="80" autocomplete="name"></label>
@@ -30,14 +32,14 @@
     <label class="alan tam">Konu<select name="konu"><option>Demo talebi</option><option>Fiyat bilgisi</option><option>İş birliği</option><option>Diğer</option></select></label>
     <label class="alan tam">Mesajınız<textarea name="mesaj" maxlength="500"></textarea></label>
     <p class="form-hata tam" id="iletisimHata" role="alert" hidden></p>
-    <div class="tam"><button class="dugme" type="submit">Mesajı gönder</button></div>
+    <div class="tam"><button class="dugme dugme-vurgu" type="submit">Mesajı gönder</button></div>
     <p class="form-tamam tam" id="iletisimTamam" tabindex="-1" hidden>Mesajınız alındı. Bu bir portföy çalışması olduğu için bilgileriniz hiçbir yere kaydedilmedi.</p>
   </form>
 </div></section>
 
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/ortak.js?v=1"></script>
+<script src="js/ortak.js?v=2"></script>
 <script>
   // Demo formu: doğrular, hiçbir yere göndermez
   const f = document.getElementById("iletisimFormu");

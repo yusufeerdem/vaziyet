@@ -1,4 +1,4 @@
-// Pafta – veritabanı bağlantısı (Supabase)
+// Vaziyet – veritabanı bağlantısı (Supabase)
 // Bu anahtar "yayımlanabilir" (publishable) anahtardır: tarayıcıda görünmesi normaldir.
 // Neyin okunup değiştirilebileceğini veritabanındaki güvenlik kuralları (RLS) belirler.
 const PAFTA_URL = "https://zvwrbqfsudbuxuanukaw.supabase.co";

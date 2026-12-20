@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pafta · Konut projeleri için satış yönetim yazılımı</title>
-<meta name="description" content="Pafta, konut projelerinde parsel parsel satış durumunu, görüşme taleplerini ve müşteri sitesini aynı veritabanında tutar. Hayali bir şirkettir; portföy çalışmasıdır.">
-<link rel="stylesheet" href="css/temel.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=1">
+<title>Vaziyet · Konut projeleri için canlı satış paneli</title>
+<meta name="description" content="Vaziyet, konut projelerinde parsel parsel satış durumunu, görüşme taleplerini ve müşteri sitesini aynı veritabanında tutar. Hayali bir şirkettir; portföy çalışmasıdır.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/temel.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -16,16 +18,17 @@
 <section class="giris-bolum">
   <div class="kap giris-izgara">
     <div>
-      <h1>Satış ofisinizin paftası, tek ekranda.</h1>
-      <p class="giris-alt">Pafta, konut projelerinde her parselin satış durumunu, gelen görüşme taleplerini ve müşteri sitesini aynı veritabanında tutar. Danışman bir villayı satıldı olarak işaretlediğinde, sitede de aynı saniyede satılmış görünür.</p>
+      <p class="duyuru-hap"><b>Canlı</b>Gökçekoy Villaları şu an Vaziyet'te</p>
+      <h1>Projenizin satış vaziyeti, canlı.</h1>
+      <p class="giris-alt">Vaziyet, konut projelerinde her parselin satış durumunu, gelen görüşme taleplerini ve müşteri sitesini aynı veritabanında tutar. Danışman bir villayı satıldı olarak işaretlediğinde, sitede de aynı saniyede satılmış görünür.</p>
       <div class="eylemler">
-        <a class="dugme" href="panel/">Panele giriş yapın</a>
-        <a class="dugme dugme-acik" href="#nasil-calisir">Nasıl çalıştığını görün</a>
+        <a class="dugme dugme-vurgu" href="panel/">Panele giriş yapın</a>
+        <a class="dugme dugme-ikincil" href="#nasil-calisir">Nasıl çalıştığını görün</a>
       </div>
     </div>
-    <figure class="canli-pafta" style="margin:0">
+    <figure class="canli-pafta kart">
       <div class="canli-pafta-ust">
-        <strong>Gökçekoy Villaları</strong>
+        <span><span class="pencere-noktalari" aria-hidden="true"><i></i><i></i><i></i></span><strong>Gökçekoy Villaları</strong></span>
         <p class="canli-rozet" data-durum="baglaniyor"><i aria-hidden="true"></i><span>Bağlanıyor</span></p>
       </div>
       <div id="canliPafta"></div>
@@ -56,7 +59,7 @@
       <div class="sahne" id="sahne" data-adim="1" aria-hidden="true">
         <div class="sahne-ic">
           <div class="ekran">
-            <p class="ekran-ust">Pafta Satış Paneli <span>danışman</span></p>
+            <p class="ekran-ust">Vaziyet <span>danışman</span></p>
             <div class="mini-panel"></div>
             <div class="mini-secim"><b>Satışta</b><b>Rezerve</b><b>Satıldı</b></div>
             <p class="mini-talep"><strong>Yeni talep: Villa V11</strong>Hafta sonu yerinde görmek istiyoruz.</p>
@@ -88,12 +91,12 @@
       <p>Excel listeleri, WhatsApp grupları ve güncellenmeyi bekleyen web sitesi yerine tek bir kaynak.</p>
     </div>
     <div class="ozellikler">
-      <article class="ozellik"><h3>Vaziyet planı üzerinden yönetim</h3><p>Liste yerine projenin kendi planı. Danışman parsele dokunur, durumu değiştirir.</p></article>
-      <article class="ozellik"><h3>Canlı müşteri sitesi</h3><p>Proje sitesi satış durumunu panelden okur. Satılmış villa sitede satışta görünmeye devam etmez.</p></article>
-      <article class="ozellik"><h3>Görüşme talepleri</h3><p>Siteden gelen talepler villa numarasıyla birlikte panele düşer, durumları takip edilir.</p></article>
-      <article class="ozellik"><h3>Hareket kaydı</h3><p>Her durum değişikliği kim tarafından ve ne zaman yapıldığıyla saklanır.</p></article>
-      <article class="ozellik"><h3>Yetki kuralları</h3><p>Ziyaretçi görür ama değiştiremez; yalnızca listedeki danışmanlar düzenler. Kurallar veritabanının kendisinde tanımlıdır.</p></article>
-      <article class="ozellik"><h3>Telefonda da çalışır</h3><p>Panel ve müşteri sitesi telefon ekranına göre tasarlandı. Saha ofisinde tabletle kullanılabilir.</p></article>
+      <article class="ozellik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><h3>Vaziyet planı üzerinden yönetim</h3><p>Liste yerine projenin kendi planı. Danışman parsele dokunur, durumu değiştirir.</p></article>
+      <article class="ozellik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><h3>Canlı müşteri sitesi</h3><p>Proje sitesi satış durumunu panelden okur. Satılmış villa sitede satışta görünmeye devam etmez.</p></article>
+      <article class="ozellik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Görüşme talepleri</h3><p>Siteden gelen talepler villa numarasıyla birlikte panele düşer, durumları takip edilir.</p></article>
+      <article class="ozellik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h3>Hareket kaydı</h3><p>Her durum değişikliği kim tarafından ve ne zaman yapıldığıyla saklanır.</p></article>
+      <article class="ozellik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Yetki kuralları</h3><p>Ziyaretçi görür ama değiştiremez; yalnızca listedeki danışmanlar düzenler. Kurallar veritabanının kendisinde tanımlıdır.</p></article>
+      <article class="ozellik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><h3>Telefonda da çalışır</h3><p>Panel ve müşteri sitesi telefon ekranına göre tasarlandı. Saha ofisinde tabletle kullanılabilir.</p></article>
     </div>
   </div>
 </section>
@@ -121,8 +124,8 @@
       <p>Gökçekoy Villaları sitesini telefonda açık tutun, panelde bir parseli değiştirin ve sitenin nasıl güncellendiğini izleyin.</p>
     </div>
     <div class="eylemler">
-      <a class="dugme" href="panel/">Panele giriş yapın</a>
-      <a class="dugme dugme-acik" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu">Gökçekoy sitesini açın</a>
+      <a class="dugme dugme-vurgu" href="panel/">Panele giriş yapın</a>
+      <a class="dugme dugme-ikincil" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu">Gökçekoy sitesini açın</a>
     </div>
   </div>
 </section>
@@ -130,8 +133,9 @@
 </main>
 <footer data-ortak="alt"></footer>
 <script src="js/supabase.js"></script>
-<script src="js/baglanti.js?v=1"></script>
-<script src="js/ortak.js?v=1"></script>
-<script src="js/site.js?v=1"></script>
+<script src="js/baglanti.js?v=2"></script>
+<script src="js/plan.js?v=2"></script>
+<script src="js/ortak.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

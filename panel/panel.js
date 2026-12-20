@@ -1,4 +1,4 @@
-// Pafta Satış Paneli
+// Vaziyet satış paneli
 // Akış: giriş → verileri yükle → ekranı çiz → canlı kanala abone ol.
 // Değişiklikler veritabanına yazılır; aynı değişiklik canlı kanaldan hem bu panele
 // hem de müşteri sitesine (Gökçekoy) aynı anda ulaşır.
@@ -58,6 +58,8 @@ async function uygulamayiBaslat(oturum) {
   $("girisEkrani").hidden = true;
   $("uygulama").hidden = false;
   $("kullanici").textContent = oturum.user.email;
+  $("avatar").textContent = oturum.user.email.slice(0, 1).toUpperCase();
+  $("bugun").textContent = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   const [y, v, t, h] = await Promise.all([
     pafta.from("yetkililer").select("eposta"),
@@ -81,65 +83,47 @@ async function uygulamayiBaslat(oturum) {
   setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); }, 30000);
 }
 
-// ---------- Özet ----------
+// ---------- Özet (KPI kartları) ve tiplere göre dağılım ----------
+let oncekiOzet = {};
 function ozetiCiz() {
-  const say = (d) => durum.villalar.filter((v) => v.durum === d).length;
+  const say = (d, tip) => durum.villalar.filter((v) => v.durum === d && (!tip || v.tip === tip)).length;
   const toplam = durum.villalar.length;
-  const satilanDeger = durum.villalar.filter((v) => v.durum === "satildi")
-    .reduce((t, v) => t + TIPLER[v.tip].fiyat, 0);
-  const oran = (d) => (say(d) / toplam * 100).toFixed(1);
-  $("ozet").innerHTML = `
-    <div class="satista"><dt>Satışta</dt><dd>${say("satista")}</dd></div>
-    <div class="rezerve"><dt>Rezerve</dt><dd>${say("rezerve")}</dd></div>
-    <div class="satildi"><dt>Satıldı</dt><dd>${say("satildi")}</dd></div>
-    <div class="oran"><dt>Satış oranı, ${toplam} villa</dt><dd>%${Math.round(say("satildi") / toplam * 100)}</dd>
-      <span class="oran-cubugu" aria-hidden="true">
-        <span style="width:${oran("satildi")}%;background:var(--murekkep)"></span>
-        <span style="width:${oran("rezerve")}%;background:var(--rezerve)"></span>
-      </span></div>
-    <div><dt>Satılan villaların liste değeri</dt><dd>${tl(satilanDeger)}</dd></div>`;
+  const satilanDeger = durum.villalar.filter((v) => v.durum === "satildi").reduce((t, v) => t + TIPLER[v.tip].fiyat, 0);
+  const portfoy = durum.villalar.reduce((t, v) => t + TIPLER[v.tip].fiyat, 0);
+  const yuzde = (n, t) => (n / t * 100).toFixed(1);
+  const kartlar = {
+    satista: [say("satista"), `/ ${toplam}`, "Satılabilir villa"],
+    rezerve: [say("rezerve"), `/ ${toplam}`, "Ön ödeme bekleyen"],
+    satildi: [say("satildi"), `/ ${toplam}`, `Satış oranı %${Math.round(say("satildi") / toplam * 100)}`],
+  };
+  $("ozet").innerHTML = Object.entries(kartlar).map(([k, [n, ek, alt]]) => `
+    <div class="kart kpi ${k}${oncekiOzet[k] !== undefined && oncekiOzet[k] !== n ? " degisti" : ""}">
+      <p class="kpi-ad"><i aria-hidden="true"></i>${DURUMLAR[k]}</p>
+      <p class="kpi-deger">${n}<small>${ek}</small></p>
+      <p class="kpi-alt">${alt}</p>
+    </div>`).join("") + `
+    <div class="kart kpi deger${oncekiOzet.deger !== undefined && oncekiOzet.deger !== satilanDeger ? " degisti" : ""}">
+      <p class="kpi-ad"><i aria-hidden="true"></i>Satılan değer</p>
+      <p class="kpi-deger">₺${(satilanDeger / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}<small>milyon</small></p>
+      <div class="kpi-cubuk" aria-label="Portföyün yüzde ${Math.round(satilanDeger / portfoy * 100)} kadarı satıldı">
+        <span style="width:${yuzde(satilanDeger, portfoy)}%;background:var(--vurgu)"></span></div>
+    </div>`;
+  oncekiOzet = { satista: kartlar.satista[0], rezerve: kartlar.rezerve[0], satildi: kartlar.satildi[0], deger: satilanDeger };
+
+  // Tiplere göre satış dağılımı
+  $("dagilim").innerHTML = Object.entries(TIPLER).map(([tip, t]) => {
+    const n = durum.villalar.filter((v) => v.tip === tip).length;
+    return `<div class="dagilim-satir">
+      <p class="dagilim-ust"><strong>${t.ad} <span>${t.oda}</span></strong><span>${say("satildi", tip)} / ${n} satıldı</span></p>
+      <div class="dagilim-cubuk" role="img" aria-label="${t.ad}: ${say("satildi", tip)} satıldı, ${say("rezerve", tip)} rezerve, ${say("satista", tip)} satışta">
+        ${["satildi", "rezerve", "satista"].map((d) => `<b class="${d}" style="width:${yuzde(say(d, tip), n)}%"></b>`).join("")}
+      </div></div>`;
+  }).join("");
 }
 
-// ---------- Vaziyet planı (kadastro paftası görünümünde) ----------
-// Parsel yerleşimi Gökçekoy sitesindeki satış planıyla aynıdır.
-const SIRALAR = { poyraz: { y: 70, w: 120, h: 74 }, lodos: { y: 190, w: 96, h: 66 }, gokce: { y: 300, w: 78, h: 58 } };
-const W = 1000, H = 520;
-
+// ---------- Vaziyet planı ----------
 function haritayiCiz() {
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Gökçekoy Villaları vaziyet planı, 24 parsel" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <pattern id="tarama" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8A908B" stroke-width="2"/>
-      </pattern>
-    </defs>
-    <g class="izgara">`;
-  // Pafta ızgarası ve kenar koordinatları
-  for (let x = 50; x < W; x += 50) s += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
-  for (let y = 50; y < H; y += 50) s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
-  s += `</g>`;
-  for (let x = 100; x < W; x += 100) s += `<text class="koordinat" x="${x + 3}" y="14">${(436200 + x).toLocaleString("tr-TR")}</text>`;
-  for (let y = 100; y < H; y += 100) s += `<text class="koordinat" x="4" y="${y - 4}">${(4152900 - y).toLocaleString("tr-TR")}</text>`;
-  // Kıyı çizgisi
-  s += `<path d="M0 400 C 180 380, 300 440, 420 430 C 520 420, 560 470, 640 450 C 760 420, 860 380, 1000 395" fill="none" stroke="#3E6B80" stroke-width="2"/>
-        <path d="M0 412 C 180 392, 300 452, 420 442 C 520 432, 560 482, 640 462 C 760 432, 860 392, 1000 407" fill="none" stroke="#3E6B80" stroke-width="1" stroke-dasharray="4 5"/>
-        <text class="yer-adi" x="40" y="480">Ege Denizi</text>
-        <text class="yer-adi" x="380" y="470">Özel plaj</text>`;
-  // Parseller
-  for (const [tip, sira] of Object.entries(SIRALAR)) {
-    const liste = durum.villalar.filter((v) => v.tip === tip);
-    const bosluk = (W - 60 - liste.length * sira.w) / (liste.length - 1);
-    liste.forEach((v, i) => {
-      const x = 30 + i * (sira.w + bosluk);
-      s += `<g class="parsel ${v.durum}" data-no="${v.no}" tabindex="0" role="button"
-               aria-label="${v.no}, ${TIPLER[tip].ad}, ${DURUMLAR[v.durum]}">
-              <rect x="${x}" y="${sira.y}" width="${sira.w}" height="${sira.h}"/>
-              <text x="${x + sira.w / 2}" y="${sira.y + sira.h / 2 + 5}">${v.no}</text>
-            </g>`;
-    });
-    s += `<text class="sira-adi" x="${W - 30}" y="${sira.y - 10}" text-anchor="end">${TIPLER[tip].ad} sırası</text>`;
-  }
-  $("harita").innerHTML = s + "</svg>";
-
+  $("harita").innerHTML = planSvg(durum.villalar, { etkilesimli: true, aciklama: "Gökçekoy Villaları vaziyet planı, 24 parsel" });
   $("harita").querySelectorAll(".parsel").forEach((p) => {
     p.addEventListener("click", () => sec(p.dataset.no));
     p.addEventListener("keydown", (e) => {
@@ -173,10 +157,9 @@ function duzenleyiciyiCiz() {
   const t = TIPLER[v.tip];
   const kapali = durum.yetkili ? "" : "disabled";
   $("duzenleyici").innerHTML = `
-    <p class="secim-no">Parsel ${v.no}</p>
+    <p class="secim-no"><span>Parsel ${v.no}</span><span>${t.oda}</span></p>
     <h2 id="secimBaslik">${t.ad} villa</h2>
     <dl class="olculer">
-      <dt>Oda</dt><dd>${t.oda}</dd>
       <dt>Kapalı alan</dt><dd>${t.kapali} m²</dd>
       <dt>Arsa</dt><dd>${t.arsa} m²</dd>
       <dt>Liste fiyatı</dt><dd>${tl(t.fiyat)}</dd>
@@ -225,6 +208,8 @@ function talepleriCiz(tazeId) {
   const yeniSayi = durum.talepler.filter((t) => t.durum === "yeni").length;
   $("yeniTalepSayisi").hidden = yeniSayi === 0;
   $("yeniTalepSayisi").textContent = `${yeniSayi} yeni`;
+  $("menuTalepSayisi").hidden = yeniSayi === 0;
+  $("menuTalepSayisi").textContent = yeniSayi;
   if (!durum.yetkili) { liste.innerHTML = `<li class="bos">Talepleri yalnızca yetkili danışmanlar görür.</li>`; return; }
   if (!durum.talepler.length) {
     liste.innerHTML = `<li class="bos">Henüz talep yok. Müşteri sitesindeki formdan gelen talepler burada anında görünür.</li>`;
@@ -236,11 +221,11 @@ function talepleriCiz(tazeId) {
       <div class="talep-bilgi">
         <a href="tel:${kacis(t.telefon.replace(/[^\d+]/g, ""))}">${kacis(t.telefon)}</a>
         ${t.eposta ? `<span>${kacis(t.eposta)}</span>` : ""}
-        <span>${t.villa_no ? "Villa " + kacis(t.villa_no) : "Villa seçmedi"}</span>
       </div>
       ${t.mesaj ? `<p class="talep-mesaj">${kacis(t.mesaj)}</p>` : ""}
       <div class="talep-alt">
-        <label for="td${t.id}" class="ipucu">Durum</label>
+        <span class="villa-etiket">${t.villa_no ? "Villa " + kacis(t.villa_no) : "Villa seçmedi"}</span>
+        <label for="td${t.id}" class="gizli">Talep durumu</label>
         <select id="td${t.id}" data-id="${t.id}">
           <option value="yeni" ${t.durum === "yeni" ? "selected" : ""}>Yeni</option>
           <option value="arandi" ${t.durum === "arandi" ? "selected" : ""}>Arandı</option>
@@ -266,7 +251,7 @@ function hareketleriCiz() {
     <li class="hareket">
       <span class="hareket-no">${kacis(h.villa_no)}</span>
       <span><span class="etiket ${kacis(h.eski_durum)}">${DURUMLAR[h.eski_durum] || "?"}</span>
-        <span aria-label="durumundan">→</span>
+        <span class="ok" aria-label="durumundan">→</span>
         <span class="etiket ${kacis(h.yeni_durum)}">${DURUMLAR[h.yeni_durum] || "?"}</span></span>
       <span class="hareket-zaman">${onceYaz(h.zaman)}</span>
     </li>`).join("");
@@ -298,6 +283,11 @@ function canliKanalaBaglan() {
       else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT" || s === "CLOSED") yaz("kopuk", "Bağlantı koptu");
     });
 }
+
+// Yan menüde tıklanan bölümü işaretle
+document.querySelectorAll(".yan-menu a").forEach((a) => a.addEventListener("click", () => {
+  document.querySelectorAll(".yan-menu a").forEach((b) => b.setAttribute("aria-current", String(b === a)));
+}));
 
 // ---------- Sayfa açılışı: oturum varsa doğrudan panele geç ----------
 pafta.auth.getSession().then(({ data }) => { if (data.session) uygulamayiBaslat(data.session); });

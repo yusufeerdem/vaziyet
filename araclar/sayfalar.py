@@ -1,6 +1,6 @@
-# Pafta kurumsal sitesinin iç sayfalarını üretir (ortak baş ve son kısım tek yerde).
+# Vaziyet kurumsal sitesinin iç sayfalarını üretir (ortak baş ve son kısım tek yerde).
 # Çalıştırma: python3 araclar/sayfalar.py   (pafta klasöründe)
-SURUM = "1"
+SURUM = "2"
 
 def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
     html = f"""<!DOCTYPE html>
@@ -8,8 +8,10 @@ def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{baslik} · Pafta</title>
+<title>{baslik} · Vaziyet</title>
 <meta name="description" content="{aciklama}">
+<meta name="theme-color" content="#0B0E13">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/temel.css?v={SURUM}">
 <link rel="stylesheet" href="css/site.css?v={SURUM}">
 </head>
@@ -29,11 +31,11 @@ def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
 GOKCEKOY = "https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/"
 
 # ---------- Satış Paneli (ürün) ----------
-sayfa("urun.html", "Satış Paneli", "Pafta Satış Paneli: vaziyet planı üzerinden satış yönetimi, canlı müşteri sitesi, görüşme talepleri ve hareket kaydı.", f"""
+sayfa("urun.html", "Satış Paneli", "Vaziyet Satış Paneli: vaziyet planı üzerinden satış yönetimi, canlı müşteri sitesi, görüşme talepleri ve hareket kaydı.", f"""
 <section class="sayfa-basi"><div class="kap">
-  <h1>Pafta Satış Paneli</h1>
+  <h1>Vaziyet Satış Paneli</h1>
   <p>Bir konut projesinin bütün satış bilgisini tek yerde tutan, müşteri sitesiyle canlı bağlı çalışan bir yönetim ekranı.</p>
-  <div class="eylemler"><a class="dugme" href="panel/">Panele giriş yapın</a></div>
+  <div class="eylemler"><a class="dugme dugme-vurgu" href="panel/">Panele giriş yapın</a></div>
 </div></section>
 
 <section class="bolum"><div class="kap iki-sutun">
@@ -76,10 +78,10 @@ sayfa("urun.html", "Satış Paneli", "Pafta Satış Paneli: vaziyet planı üzer
 """)
 
 # ---------- Projeler ----------
-sayfa("projeler.html", "Projeler", "Pafta Satış Paneli'ni kullanan proje: Gökçekoy Villaları (hayali).", f"""
+sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan proje: Gökçekoy Villaları (hayali).", f"""
 <section class="sayfa-basi"><div class="kap">
   <h1>Projeler</h1>
-  <p>Pafta'nın canlı çalıştığı proje. Hepsi hayalidir; panel ve site gerçekten birbirine bağlıdır.</p>
+  <p>Vaziyet'in canlı çalıştığı proje. Hepsi hayalidir; panel ve site gerçekten birbirine bağlıdır.</p>
 </div></section>
 <section class="bolum"><div class="kap vaka">
   <a href="{GOKCEKOY}"><img src="img/gokcekoy.jpg" alt="Gökçekoy Villaları sitesinin ana sayfası: deniz kıyısında villa ve slogan" loading="lazy"></a>
@@ -88,22 +90,22 @@ sayfa("projeler.html", "Projeler", "Pafta Satış Paneli'ni kullanan proje: Gök
     <p class="kucuk-not" style="margin:.5rem 0 1.5rem">Ege kıyısı, 24 villa, 3 villa tipi</p>
     <div class="metin">
       <p>Yamaca üç sıra halinde yerleşmiş 24 villalık bir proje. Tanıtım sitesinde villa galerileri, kodla çizilmiş kat planları, taksit hesaplayıcı ve tanıtım filmi bulunuyor.</p>
-      <p>Satış planı, sayaçlar ve görüşme formu Pafta Satış Paneli'ne bağlı. Panelde yapılan her değişiklik sitede aynı saniyede görünüyor.</p>
+      <p>Satış planı, sayaçlar ve görüşme formu Vaziyet Satış Paneli'ne bağlı. Panelde yapılan her değişiklik sitede aynı saniyede görünüyor.</p>
     </div>
-    <dl class="rakamlar" style="margin-top:2rem;grid-template-columns:repeat(2,1fr)">
+    <dl class="rakamlar" style="margin:2rem 0;grid-template-columns:repeat(2,1fr)">
       <div><dt>parsel</dt><dd data-canli="toplam">24</dd></div>
       <div><dt>satıldı</dt><dd data-canli="satildi">–</dd></div>
     </dl>
-    <div class="eylemler"><a class="dugme" href="{GOKCEKOY}">Siteyi açın</a>
-      <a class="dugme dugme-acik" href="{GOKCEKOY}villalar.html#satis-durumu">Canlı satış planı</a></div>
+    <div class="eylemler"><a class="dugme dugme-vurgu" href="{GOKCEKOY}">Siteyi açın</a>
+      <a class="dugme dugme-ikincil" href="{GOKCEKOY}villalar.html#satis-durumu">Canlı satış planı</a></div>
   </div>
 </div></section>
-""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=1"></script>\n<script src="js/site.js?v=1"></script>\n')
+""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=2"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=2"></script>\n')
 
 # ---------- Sık sorulanlar ----------
 SSS = [
   ("baslangic", "Başlarken", [
-    ("Pafta nedir?", "Konut projelerinde satış ofisinin kullandığı bir yönetim ekranıdır. Villaların satış durumu, görüşme talepleri ve projenin tanıtım sitesi aynı veritabanından beslenir."),
+    ("Vaziyet nedir?", "Konut projelerinde satış ofisinin kullandığı bir yönetim ekranıdır. Villaların satış durumu, görüşme talepleri ve projenin tanıtım sitesi aynı veritabanından beslenir."),
     ("Panele kimler girebilir?", "Yalnızca yetkili danışman listesine eklenmiş e-posta adresleri. Listede olmayan biri giriş yapsa bile villa durumunu değiştiremez ve talepleri göremez."),
     ("Telefondan kullanılabilir mi?", "Evet. Panel telefon ekranına göre düzenlenir; vaziyet planı telefonda yana kaydırılarak kullanılır, böylece parseller parmakla seçilebilecek büyüklükte kalır."),
   ]),
@@ -124,7 +126,7 @@ SSS = [
 ]
 kat = "".join(f'<a href="#{k}">{ad} ({len(s)})</a>' for k, ad, s in SSS)
 gruplar = "".join(f'<section class="sss-grup"><h2 id="{k}">{ad}</h2>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in s) + "</section>" for k, ad, s in SSS)
-sayfa("sss.html", "Sık sorulanlar", "Pafta Satış Paneli hakkında sık sorulan sorular: giriş, canlı güncelleme, görüşme talepleri, güvenlik.", f"""
+sayfa("sss.html", "Sık sorulanlar", "Vaziyet Satış Paneli hakkında sık sorulan sorular: giriş, canlı güncelleme, görüşme talepleri, güvenlik.", f"""
 <section class="sayfa-basi"><div class="kap">
   <h1>Sık sorulanlar</h1>
   <p>Panel, canlı güncelleme, talepler ve güvenlik hakkında merak edilenler.</p>
@@ -142,18 +144,18 @@ sayfa("sss.html", "Sık sorulanlar", "Pafta Satış Paneli hakkında sık sorula
     </div>
   </div>
 </div></section>
-""", '<script src="js/sss.js?v=1"></script>\n')
+""", '<script src="js/sss.js?v=2"></script>\n')
 
 # ---------- Hakkımızda ----------
-sayfa("hakkimizda.html", "Hakkımızda", "Pafta hakkında: konut projeleri için satış yönetim yazılımı geliştiren hayali bir PropTech şirketi.", """
+sayfa("hakkimizda.html", "Hakkımızda", "Vaziyet hakkında: konut projeleri için satış yönetim yazılımı geliştiren hayali bir PropTech şirketi.", """
 <section class="sayfa-basi"><div class="kap">
   <h1>Satış ofisi ile web sitesi arasındaki boşluğu kapatıyoruz.</h1>
 </div></section>
 <section class="bolum"><div class="kap iki-sutun">
-  <h2>Neden Pafta?</h2>
+  <h2>Neden Vaziyet?</h2>
   <div class="metin">
     <p>Konut projelerinde satış bilgisi çoğu zaman üç ayrı yerde yaşar: satış ofisindeki tablo, danışmanların mesaj grubu ve projenin web sitesi. Biri güncellendiğinde diğerleri geride kalır; sitede satılmış bir daire haftalarca satışta görünür.</p>
-    <p>Pafta bu üç yeri tek bir veritabanına bağlar. Adını, tapu dairelerinde parsellerin işlendiği harita paftasından alır: her parsel tek bir yerde, tek bir doğruyla durur.</p>
+    <p>Vaziyet bu üç yeri tek bir veritabanına bağlar. Adını mimarlıktaki vaziyet planından alır: bir projenin bütün parsellerini tek bakışta gösteren kuşbakışı plan. Günlük dildeki anlamı da işimizi anlatıyor: projenin satış vaziyeti, her an güncel.</p>
   </div>
 </div></section>
 <section class="bolum"><div class="kap iki-sutun">
@@ -166,13 +168,13 @@ sayfa("hakkimizda.html", "Hakkımızda", "Pafta hakkında: konut projeleri için
 <section class="bolum"><div class="kap iki-sutun">
   <h2>Bu site hakkında</h2>
   <div class="metin">
-    <p>Pafta hayali bir şirkettir ve bu site bir portföy çalışmasıdır. Kurumsal site, satış paneli, veritabanı ve Gökçekoy Villaları sitesi Claude ile tasarlanıp kodlandı; veritabanı Claude'a MCP ile bağlanan Supabase üzerinden kuruldu.</p>
+    <p>Vaziyet hayali bir şirkettir ve bu site bir portföy çalışmasıdır. Kurumsal site, satış paneli, veritabanı ve Gökçekoy Villaları sitesi Claude ile tasarlanıp kodlandı; veritabanı Claude'a MCP ile bağlanan Supabase üzerinden kuruldu.</p>
   </div>
 </div></section>
 """)
 
 # ---------- İletişim ----------
-sayfa("iletisim.html", "İletişim", "Pafta ile iletişim: demo talebi ve sorular.", """
+sayfa("iletisim.html", "İletişim", "Vaziyet ile iletişim: demo talebi ve sorular.", """
 <section class="sayfa-basi"><div class="kap">
   <h1>Demo isteyin</h1>
   <p>Panelin kendi projenizde nasıl çalışacağını konuşalım.</p>
@@ -180,8 +182,8 @@ sayfa("iletisim.html", "İletişim", "Pafta ile iletişim: demo talebi ve sorula
 <section class="bolum"><div class="kap iki-sutun">
   <div class="metin">
     <h2>Bize yazın</h2>
-    <p style="margin-top:1rem">E-posta: merhaba@pafta.example</p>
-    <p class="kucuk-not" style="margin-top:1rem">Bu adres hayalidir. Pafta bir portföy çalışmasıdır; bu formdaki bilgiler hiçbir yere gönderilmez.</p>
+    <p style="margin-top:1rem">E-posta: merhaba@vaziyet.example</p>
+    <p class="kucuk-not" style="margin-top:1rem">Bu adres hayalidir. Vaziyet bir portföy çalışmasıdır; bu formdaki bilgiler hiçbir yere gönderilmez.</p>
   </div>
   <form class="form-izgara" id="iletisimFormu" novalidate>
     <label class="alan">Ad soyad<input name="ad" required minlength="2" maxlength="80" autocomplete="name"></label>
@@ -190,7 +192,7 @@ sayfa("iletisim.html", "İletişim", "Pafta ile iletişim: demo talebi ve sorula
     <label class="alan tam">Konu<select name="konu"><option>Demo talebi</option><option>Fiyat bilgisi</option><option>İş birliği</option><option>Diğer</option></select></label>
     <label class="alan tam">Mesajınız<textarea name="mesaj" maxlength="500"></textarea></label>
     <p class="form-hata tam" id="iletisimHata" role="alert" hidden></p>
-    <div class="tam"><button class="dugme" type="submit">Mesajı gönder</button></div>
+    <div class="tam"><button class="dugme dugme-vurgu" type="submit">Mesajı gönder</button></div>
     <p class="form-tamam tam" id="iletisimTamam" tabindex="-1" hidden>Mesajınız alındı. Bu bir portföy çalışması olduğu için bilgileriniz hiçbir yere kaydedilmedi.</p>
   </form>
 </div></section>
@@ -209,15 +211,15 @@ sayfa("iletisim.html", "İletişim", "Pafta ile iletişim: demo talebi ve sorula
 """)
 
 # ---------- KVKK ve çerezler ----------
-sayfa("kvkk.html", "KVKK ve çerezler", "Pafta örnek KVKK aydınlatma metni ve çerez politikası.", """
+sayfa("kvkk.html", "KVKK ve çerezler", "Vaziyet örnek KVKK aydınlatma metni ve çerez politikası.", """
 <section class="sayfa-basi"><div class="kap">
   <h1>KVKK aydınlatma metni ve çerez politikası</h1>
 </div></section>
 <section class="bolum"><div class="kap yasal">
-  <p class="ornek-uyari">Bu metin örnek olarak hazırlanmıştır ve hukuki geçerliliği yoktur. Pafta hayali bir şirkettir.</p>
+  <p class="ornek-uyari">Bu metin örnek olarak hazırlanmıştır ve hukuki geçerliliği yoktur. Vaziyet hayali bir şirkettir.</p>
   <h2 id="kvkk">Kişisel verilerin işlenmesi</h2>
   <p>Gökçekoy Villaları sitesindeki görüşme formu aracılığıyla ad, telefon, e-posta ve ilgilenilen villa bilgileri toplanır. Bu bilgiler yalnızca satış danışmanının sizinle iletişime geçmesi amacıyla işlenir ve yalnızca yetkili danışmanlar tarafından görüntülenebilir.</p>
-  <p>Pafta kurumsal sitesindeki iletişim formu herhangi bir veri kaydetmez.</p>
+  <p>Vaziyet kurumsal sitesindeki iletişim formu herhangi bir veri kaydetmez.</p>
   <h2>Haklarınız</h2>
   <ul>
     <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>

@@ -1,4 +1,6 @@
-# Proje: Pafta – konut projeleri için satış yönetim yazılımı (hayali PropTech şirketi)
+# Proje: Vaziyet – konut projeleri için canlı satış paneli (hayali PropTech şirketi)
+
+Depo adı `pafta` (ilk adı); marka adı **Vaziyet**.
 
 ## Proje hakkında
 Hayali bir PropTech şirketinin kurumsal sitesi ve çalışan ürünü (Satış Paneli).
@@ -9,14 +11,15 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 ## Dosyalar
 | Dosya | İçerik |
 |---|---|
-| `index.html` | Ana sayfa: canlı pafta (veritabanından), kaydırmalı "Nasıl çalışır" anlatımı, özellikler, canlı rakamlar |
+| `index.html` | Ana sayfa: canlı plan (veritabanından), kaydırmalı "Nasıl çalışır" anlatımı, özellikler, canlı rakamlar |
 | `urun.html`, `projeler.html`, `sss.html`, `hakkimizda.html`, `iletisim.html`, `kvkk.html` | İç sayfalar; `araclar/sayfalar.py` ile üretilir |
 | `panel/` | Satış Paneli: giriş, vaziyet planı, durum değiştirme, talepler, hareket kaydı |
 | `css/temel.css` | Renkler, yazı tipi, düğmeler (panel ve site ortak) |
 | `css/site.css` | Kurumsal site tasarımı |
 | `js/baglanti.js` | Supabase bağlantısı ve villa tipleri |
 | `js/ortak.js` | Üst menü ve alt bilgi (tek yerden) |
-| `js/site.js` | Canlı pafta çizimi, canlı rakamlar, kaydırmalı anlatım |
+| `js/plan.js` | Gökçekoy vaziyet planı SVG çizimi (panel ve site ortak) |
+| `js/site.js` | Canlı plan, canlı rakamlar, kaydırmalı anlatım |
 | `js/supabase.js` | Supabase istemci kütüphanesi (npm'den sabit kopya) |
 
 ## Veritabanı (Supabase projesi: satis-paneli, Frankfurt)
@@ -29,11 +32,12 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 - Yayımlanabilir anahtar tarayıcıda görünebilir; gizli (service role) anahtar asla koda yazılmaz.
 
 ## Tasarım kuralları
-- Fikir: tapu paftası / kadastro haritası. İnce ızgara, mürekkep çizgi, harita kâğıdı zemin.
-- Renkler: kâğıt #ECEEE8, yüzey #F7F8F4, mürekkep #17201B, çizgi #C7CCC3, kadastro mavisi #2645A0;
-  durumlar: satışta #2E7650, rezerve #A8721A, satıldı #8A908B (taralı). Kırmızı #B3261E yalnızca hata.
-- Yazı tipi: Archivo (değişken; başlıklarda geniş harf `font-stretch`), `fonts/` klasöründen.
-- Keskin köşeler (2px), gölge yok, büyük harfli etiket yok, emoji yok.
+- Fikir: gece çalışan bir satış ofisi ekranı; koyu, modern yazılım şirketi (SaaS) görünümü.
+- Renkler (`css/temel.css`): zemin #0B0E13, yüzey #11151C / #171C25 / #1E2430, metin #E8EBF1, soluk #8E97A8,
+  vurgu lavanta mavisi #8B9CFF; durumlar: satışta #3DD68C, rezerve #F5B83D, satıldı #6B7385 (taralı); hata #F2716B.
+- Yazı tipi: Geist (değişken), `fonts/` klasöründen.
+- Kartlar 12 px, düğme ve alanlar 8 px köşe; ince saydam çizgiler; tek vurgu rengi. Büyük harfli etiket ve emoji yok.
+- Logo: `img/logo.svg` (dört parselden biri dolu). Vaziyet planı çizimi tek yerden: `js/plan.js`.
 - Önce mobil; 760 px ve 1100 px kırılma noktaları. Klavye odağı görünür, hareket azaltma tercihi uygulanır.
 - CSS/JS bağlantılarında `?v=N` sürüm numarası; dosya değişince artırılır.
 

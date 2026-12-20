@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Satış Paneli · Pafta</title>
-<meta name="description" content="Pafta Satış Paneli: konut projelerinde villa satış durumunu ve görüşme taleplerini tek ekrandan, canlı yönetin. Hayali bir projedir.">
+<title>Satış paneli · Vaziyet</title>
+<meta name="description" content="Vaziyet satış paneli: konut projelerinde villa satış durumunu ve görüşme taleplerini tek ekrandan, canlı yönetin. Hayali bir projedir.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../css/temel.css?v=1">
-<link rel="stylesheet" href="panel.css?v=1">
+<meta name="theme-color" content="#0B0E13">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/temel.css?v=2">
+<link rel="stylesheet" href="panel.css?v=2">
 </head>
 <body class="panel">
 
 <!-- Giriş ekranı -->
 <section class="giris" id="girisEkrani" aria-labelledby="girisBaslik">
-  <div class="giris-kutu">
-    <p class="kelime-isareti">Pafta</p>
-    <h1 id="girisBaslik">Satış paneline giriş</h1>
-    <p class="giris-aciklama">Proje danışmanları villa durumlarını ve görüşme taleplerini buradan yönetir.</p>
+  <div class="giris-kutu kart">
+    <a class="logo" href="../"><img src="../img/logo.svg" alt="">Vaziyet</a>
+    <div>
+      <h1 id="girisBaslik">Satış paneline giriş</h1>
+      <p class="giris-aciklama">Villa durumlarını ve görüşme taleplerini tek ekrandan yönetin.</p>
+    </div>
     <form id="girisFormu" novalidate>
       <label class="alan">E-posta
         <input type="email" name="eposta" autocomplete="username" required>
@@ -25,66 +29,88 @@
         <input type="password" name="sifre" autocomplete="current-password" required>
       </label>
       <p class="hata" id="girisHata" role="alert" hidden></p>
-      <button type="submit" class="dugme">Giriş yap</button>
+      <button type="submit" class="dugme dugme-vurgu">Giriş yap</button>
     </form>
-    <p class="giris-not">Pafta ve Gökçekoy Villaları hayali projelerdir; panel portföy çalışması olarak hazırlanmıştır.</p>
+    <p class="giris-not">Vaziyet ve Gökçekoy Villaları hayali projelerdir; panel portföy çalışması olarak hazırlanmıştır.</p>
   </div>
 </section>
 
 <!-- Panel -->
 <div class="uygulama" id="uygulama" hidden>
-  <header class="ust">
-    <div class="ust-sol">
-      <p class="kelime-isareti">Pafta</p>
-      <p class="proje-adi">Gökçekoy Villaları <span>Satış paneli</span></p>
+  <aside class="yan" aria-label="Panel menüsü">
+    <a class="logo" href="../"><img src="../img/logo.svg" alt="">Vaziyet</a>
+    <div class="proje-secici">
+      <span class="proje-simge" aria-hidden="true">G</span>
+      <span><strong>Gökçekoy Villaları</strong><small>24 parsel, Ege</small></span>
     </div>
-    <div class="ust-sag">
-      <p class="canli" id="canliDurum" data-durum="baglaniyor"><i aria-hidden="true"></i><span>Bağlanıyor</span></p>
-      <p class="kullanici" id="kullanici"></p>
-      <a class="ince-dugme" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu" target="_blank" rel="noopener">Müşteri sitesini aç</a>
-      <button type="button" class="ince-dugme" id="cikis">Çıkış</button>
+    <nav class="yan-menu" aria-label="Bölümler">
+      <a href="#ozetBaslik" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Genel bakış</a>
+      <a href="#haritaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l4-2 4 2 4-2v10l-4 2-4-2-4 2z"/><path d="M6 2v10M10 4v10"/></svg>Vaziyet planı</a>
+      <a href="#talepBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-4 3z"/></svg>Talepler<span class="menu-sayi" id="menuTalepSayisi" hidden></span></a>
+      <a href="#hareketBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>Hareketler</a>
+    </nav>
+    <div class="yan-alt">
+      <a class="yan-bag" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu" target="_blank" rel="noopener">Müşteri sitesini aç<span aria-hidden="true">↗</span></a>
+      <div class="kullanici-kutu">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <span class="kullanici" id="kullanici"></span>
+        <button type="button" class="ince-dugme" id="cikis">Çıkış</button>
+      </div>
     </div>
-  </header>
+  </aside>
 
-  <p class="yetki-uyari" id="yetkiUyari" role="alert" hidden>
-    Bu hesap panelde yetkili değil. Villa durumlarını görebilirsiniz ama değiştiremezsiniz.
-  </p>
-
-  <main class="duzen">
-    <section class="ozet" aria-label="Satış özeti">
-      <dl id="ozet"></dl>
-    </section>
-
-    <section class="harita-alani" aria-labelledby="haritaBaslik">
-      <div class="bolum-ust">
-        <h2 id="haritaBaslik">Vaziyet planı</h2>
-        <p class="ipucu">Durumunu değiştirmek için bir parsel seçin.</p>
+  <main class="ana">
+    <header class="ana-ust">
+      <div>
+        <h1 id="ozetBaslik">Genel bakış</h1>
+        <p class="tarih" id="bugun"></p>
       </div>
-      <div class="harita" id="harita"></div>
-      <ul class="lejant" id="lejant"></ul>
-    </section>
+      <p class="canli-rozet" id="canliDurum" data-durum="baglaniyor"><i aria-hidden="true"></i><span>Bağlanıyor</span></p>
+    </header>
 
-    <aside class="duzenleyici" id="duzenleyici" aria-live="polite" aria-labelledby="secimBaslik"></aside>
+    <p class="yetki-uyari" id="yetkiUyari" role="alert" hidden>
+      Bu hesap panelde yetkili değil. Villa durumlarını görebilirsiniz ama değiştiremezsiniz.
+    </p>
 
-    <section class="talepler" aria-labelledby="talepBaslik">
-      <div class="bolum-ust">
-        <h2 id="talepBaslik">Görüşme talepleri</h2>
-        <p class="sayi-rozet" id="yeniTalepSayisi" hidden></p>
-      </div>
-      <ol class="talep-listesi" id="talepListesi"></ol>
-    </section>
+    <section class="kpi-satiri" aria-label="Satış özeti" id="ozet"></section>
 
-    <section class="hareketler" aria-labelledby="hareketBaslik">
-      <div class="bolum-ust"><h2 id="hareketBaslik">Son hareketler</h2></div>
-      <ol class="hareket-listesi" id="hareketListesi"></ol>
-    </section>
+    <div class="izgara">
+      <section class="kart harita-karti" aria-labelledby="haritaBaslik">
+        <div class="kart-ust">
+          <div><h2 id="haritaBaslik">Vaziyet planı</h2><p class="ipucu">Durumunu değiştirmek için bir parsel seçin</p></div>
+          <ul class="lejant" id="lejant"></ul>
+        </div>
+        <div class="harita" id="harita"></div>
+      </section>
+
+      <aside class="kart duzenleyici" id="duzenleyici" aria-live="polite" aria-labelledby="secimBaslik"></aside>
+
+      <section class="kart" aria-labelledby="dagilimBaslik">
+        <div class="kart-ust"><h2 id="dagilimBaslik">Tiplere göre satış</h2></div>
+        <div id="dagilim" class="dagilim"></div>
+      </section>
+
+      <section class="kart talepler" aria-labelledby="talepBaslik">
+        <div class="kart-ust">
+          <h2 id="talepBaslik">Görüşme talepleri</h2>
+          <p class="sayi-rozet" id="yeniTalepSayisi" hidden></p>
+        </div>
+        <ol class="talep-listesi" id="talepListesi"></ol>
+      </section>
+
+      <section class="kart hareketler" aria-labelledby="hareketBaslik">
+        <div class="kart-ust"><h2 id="hareketBaslik">Son hareketler</h2></div>
+        <ol class="hareket-listesi" id="hareketListesi"></ol>
+      </section>
+    </div>
   </main>
 </div>
 
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
 
 <script src="../js/supabase.js"></script>
-<script src="../js/baglanti.js?v=1"></script>
-<script src="panel.js?v=1"></script>
+<script src="../js/baglanti.js?v=2"></script>
+<script src="../js/plan.js?v=2"></script>
+<script src="panel.js?v=2"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Pafta – kurumsal sitenin ortak parçaları: üst menü ve alt bilgi tek yerden üretilir.
+// Vaziyet – kurumsal sitenin ortak parçaları: üst menü ve alt bilgi tek yerden üretilir.
 
 const MENU = [
   { dosya: "index.html", ad: "Ana sayfa" },
@@ -17,11 +17,11 @@ function ustMenuyuOlustur() {
   yer.className = "site-ust";
   yer.innerHTML = `
     <div class="kap ust-ic">
-      <a href="index.html" class="kelime-isareti" aria-label="Pafta ana sayfa">Pafta</a>
+      <a href="index.html" class="logo" aria-label="Vaziyet ana sayfa"><img src="img/logo.svg" alt="">Vaziyet</a>
       <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="anaMenu">Menü</button>
       <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
         ${MENU.map((m) => `<a href="${m.dosya}"${m.dosya === sayfa ? ' aria-current="page"' : ""}>${m.ad}</a>`).join("")}
-        <a class="dugme dugme-kucuk" href="panel/">Panele giriş</a>
+        <a class="dugme" href="panel/">Panele giriş</a>
       </nav>
     </div>`;
   const dugme = yer.querySelector(".menu-dugme"), menu = yer.querySelector(".ana-menu");
@@ -39,7 +39,7 @@ function altBilgiyiOlustur() {
   yer.innerHTML = `
     <div class="kap alt-izgara">
       <div class="alt-marka">
-        <a href="index.html" class="kelime-isareti">Pafta</a>
+        <a href="index.html" class="logo"><img src="img/logo.svg" alt="">Vaziyet</a>
         <p>Konut projeleri için satış yönetim yazılımı.</p>
       </div>
       <nav aria-label="Ürün"><h2>Ürün</h2>
@@ -51,7 +51,7 @@ function altBilgiyiOlustur() {
         <a href="sss.html">Sık sorulanlar</a><a href="kvkk.html">KVKK aydınlatma metni</a><a href="kvkk.html#cerezler">Çerez politikası</a></nav>
     </div>
     <div class="kap alt-not">
-      <p>Pafta hayali bir şirkettir; Gökçekoy Villaları hayali bir projedir. Bu site bir portföy çalışmasıdır.
+      <p>Vaziyet hayali bir şirkettir; Gökçekoy Villaları hayali bir projedir. Bu site bir portföy çalışmasıdır.
       Görseller yapay zekâ ile üretilmiştir, fiyat ve bilgiler gerçek değildir.</p>
       <p>Claude ile tasarlanıp kodlandı.</p>
     </div>`;

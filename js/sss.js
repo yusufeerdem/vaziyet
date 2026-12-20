@@ -1,4 +1,4 @@
-// Sık sorulanlar: yazdıkça soruları süzer, eşleşenleri açar.
+// Vaziyet – sık sorulanlar: yazdıkça soruları süzer, eşleşenleri açar.
 const ara = document.getElementById("sssAra");
 const sorular = [...document.querySelectorAll("#sssListe details")];
 // Türkçe karakterleri sadeleştir: "satildi" yazan da "satıldı"yı bulsun

@@ -1,4 +1,4 @@
-# Pafta: konut projeleri için satış yönetim yazılımı
+# Vaziyet: konut projeleri için canlı satış paneli
 
 > Hayali bir PropTech şirketi ve **gerçekten çalışan** ürünü. Portföy çalışmasıdır.
 
@@ -12,7 +12,7 @@
 Danışman panelde bir villayı **Satıldı** yaptığında:
 1. Değişiklik veritabanına yazılır, hareket kaydına kim ve ne zaman yaptığı düşer.
 2. Gökçekoy Villaları sitesindeki satış planı, sayaçlar, taksit hesaplayıcı ve form **sayfa yenilenmeden** güncellenir.
-3. Pafta'nın kurumsal sitesindeki canlı pafta da aynı anda değişir.
+3. Vaziyet'in kurumsal sitesindeki canlı plan da aynı anda değişir.
 
 Siteden gönderilen görüşme talebi de panelde anında belirir.
 
@@ -20,10 +20,10 @@ Siteden gönderilen görüşme talebi de panelde anında belirir.
 
 ## Mimari
 ```
- Pafta Satış Paneli ──┐                        ┌── Gökçekoy Villaları sitesi
+ Vaziyet Satış Paneli┐                        ┌── Gökçekoy Villaları sitesi
  (yetkili danışman)   │   Supabase (Postgres)  │   (ziyaretçi: okur, talep gönderir)
                       ├──  villalar, talepler  ├──
- Pafta kurumsal site ─┘   hareketler, RLS      └── canlı değişiklik yayını (Realtime)
+ Vaziyet kurumsal ───┘   hareketler, RLS      └── canlı değişiklik yayını (Realtime)
 ```
 - **Yetki kuralları veritabanında (RLS):** ziyaretçi villaları okur ve talep gönderir; yalnızca
   `yetkililer` listesindeki danışman durum değiştirir ve talepleri görür.
@@ -31,6 +31,10 @@ Siteden gönderilen görüşme talebi de panelde anında belirir.
 - **Arayüz:** saf HTML, CSS, JavaScript; tek kütüphane Supabase istemcisi.
 
 ![Nasıl çalışır](docs/nasil-calisir.jpg)
+
+## Tasarım
+Koyu, modern bir yazılım şirketi görünümü: Geist yazı tipi, lavanta mavisi tek vurgu rengi, ince çizgili kartlar.
+Logo dört parselden birinin dolu olduğu bir işaret; ad, mimarlıktaki *vaziyet planı*ndan geliyor.
 
 ## Nasıl yapıldı?
 Tamamı **Claude** ile yapıldı:
@@ -44,11 +48,11 @@ Tamamı **Claude** ile yapıldı:
 ## Dosyalar
 | Yol | İçerik |
 |---|---|
-| `index.html` | Canlı pafta, kaydırmalı "Nasıl çalışır" anlatımı, canlı rakamlar |
+| `index.html` | Canlı plan, kaydırmalı "Nasıl çalışır" anlatımı, canlı rakamlar |
 | `urun.html`, `projeler.html`, `sss.html` (aramalı), `hakkimizda.html`, `iletisim.html`, `kvkk.html` | İç sayfalar |
 | `panel/` | Satış Paneli |
 | `js/baglanti.js` | Veritabanı bağlantısı (yayımlanabilir anahtar) |
 | `araclar/sayfalar.py` | İç sayfaları üreten betik |
 
 ---
-Pafta hayali bir şirkettir, Gökçekoy Villaları hayali bir projedir. Bilgiler gerçek değildir.
+Vaziyet hayali bir şirkettir, Gökçekoy Villaları hayali bir projedir. Bilgiler gerçek değildir.
