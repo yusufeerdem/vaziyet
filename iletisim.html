@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim · Pafta</title>
+<meta name="description" content="Pafta ile iletişim: demo talebi ve sorular.">
+<link rel="stylesheet" href="css/temel.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<header data-ortak="ust"></header>
+<main id="icerik">
+
+<section class="sayfa-basi"><div class="kap">
+  <h1>Demo isteyin</h1>
+  <p>Panelin kendi projenizde nasıl çalışacağını konuşalım.</p>
+</div></section>
+<section class="bolum"><div class="kap iki-sutun">
+  <div class="metin">
+    <h2>Bize yazın</h2>
+    <p style="margin-top:1rem">E-posta: merhaba@pafta.example</p>
+    <p class="kucuk-not" style="margin-top:1rem">Bu adres hayalidir. Pafta bir portföy çalışmasıdır; bu formdaki bilgiler hiçbir yere gönderilmez.</p>
+  </div>
+  <form class="form-izgara" id="iletisimFormu" novalidate>
+    <label class="alan">Ad soyad<input name="ad" required minlength="2" maxlength="80" autocomplete="name"></label>
+    <label class="alan">Şirket<input name="sirket" maxlength="80" autocomplete="organization"></label>
+    <label class="alan tam">E-posta<input type="email" name="eposta" required maxlength="120" autocomplete="email"></label>
+    <label class="alan tam">Konu<select name="konu"><option>Demo talebi</option><option>Fiyat bilgisi</option><option>İş birliği</option><option>Diğer</option></select></label>
+    <label class="alan tam">Mesajınız<textarea name="mesaj" maxlength="500"></textarea></label>
+    <p class="form-hata tam" id="iletisimHata" role="alert" hidden></p>
+    <div class="tam"><button class="dugme" type="submit">Mesajı gönder</button></div>
+    <p class="form-tamam tam" id="iletisimTamam" tabindex="-1" hidden>Mesajınız alındı. Bu bir portföy çalışması olduğu için bilgileriniz hiçbir yere kaydedilmedi.</p>
+  </form>
+</div></section>
+
+</main>
+<footer data-ortak="alt"></footer>
+<script src="js/ortak.js?v=1"></script>
+<script>
+  // Demo formu: doğrular, hiçbir yere göndermez
+  const f = document.getElementById("iletisimFormu");
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const hata = document.getElementById("iletisimHata"), tamam = document.getElementById("iletisimTamam");
+    const zorunlu = [...f.querySelectorAll("[required]")];
+    zorunlu.forEach((a) => a.setAttribute("aria-invalid", String(!a.checkValidity())));
+    if (zorunlu.some((a) => !a.checkValidity())) { hata.textContent = "Adınızı ve geçerli bir e-posta adresi girin."; hata.hidden = false; tamam.hidden = true; return; }
+    hata.hidden = true; f.reset(); tamam.hidden = false; tamam.focus();
+  });
+</script>
+</body>
+</html>

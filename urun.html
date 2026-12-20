@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satış Paneli · Pafta</title>
+<meta name="description" content="Pafta Satış Paneli: vaziyet planı üzerinden satış yönetimi, canlı müşteri sitesi, görüşme talepleri ve hareket kaydı.">
+<link rel="stylesheet" href="css/temel.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<header data-ortak="ust"></header>
+<main id="icerik">
+
+<section class="sayfa-basi"><div class="kap">
+  <h1>Pafta Satış Paneli</h1>
+  <p>Bir konut projesinin bütün satış bilgisini tek yerde tutan, müşteri sitesiyle canlı bağlı çalışan bir yönetim ekranı.</p>
+  <div class="eylemler"><a class="dugme" href="panel/">Panele giriş yapın</a></div>
+</div></section>
+
+<section class="bolum"><div class="kap iki-sutun">
+  <h2>Vaziyet planı üzerinden yönetim</h2>
+  <div class="metin">
+    <p>Panel açıldığında projenin kuşbakışı planı gelir. Her parsel bulunduğu yerde, satış durumunun rengiyle çizilir: satışta, rezerve ya da satıldı. Danışman listede satır aramaz; müşteriyle konuştuğu villayı planın üzerinde bulur.</p>
+    <p>Parsele dokununca villanın tipi, oda sayısı, alanları ve liste fiyatı açılır. Durum tek dokunuşla değişir ve değişiklik saniyeler içinde bütün ekranlara ulaşır.</p>
+  </div>
+</div></section>
+
+<section class="bolum" id="musteri-sitesi"><div class="kap iki-sutun">
+  <h2>Müşteri sitesiyle canlı bağlantı</h2>
+  <div class="metin">
+    <p>Projenin tanıtım sitesi satış durumunu dosyadan değil, panelin veritabanından okur. Bir villa satıldığında sitedeki satış planı, sayaçlar, taksit hesaplayıcı ve görüşme formu sayfa yenilenmeden güncellenir.</p>
+    <p>Böylece satılmış bir villa için hâlâ talep gelmesi, ya da sitenin günlerce eski bilgiyle kalması önlenir. Bağlantı kurulamazsa site son bilinen listeyle çalışmaya devam eder.</p>
+    <p><a href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu">Gökçekoy Villaları sitesinde canlı satış planını görün</a></p>
+  </div>
+</div></section>
+
+<section class="bolum" id="talepler"><div class="kap iki-sutun">
+  <h2>Görüşme talepleri</h2>
+  <div class="metin">
+    <p>Sitedeki form doldurulduğunda talep, ilgilenilen villa numarasıyla birlikte panele düşer ve danışmanın ekranında anında belirir. Her talep yeni, arandı ve kapandı durumlarıyla takip edilir.</p>
+    <p>Talepleri yalnızca yetkili danışmanlar görür; site ziyaretçileri başkalarının taleplerine erişemez.</p>
+  </div>
+</div></section>
+
+<section class="bolum"><div class="kap iki-sutun">
+  <h2>Teknik yapı</h2>
+  <div class="tablo-kaydir"><table class="tablo">
+    <tr><th scope="row">Veritabanı</th><td>PostgreSQL (Supabase), Frankfurt bölgesi</td></tr>
+    <tr><th scope="row">Canlı güncelleme</th><td>Veritabanı değişiklik yayını (Realtime); panel ve site aynı kanalı dinler</td></tr>
+    <tr><th scope="row">Giriş</th><td>E-posta ve şifre; yalnızca yetkili danışman listesindeki hesaplar değişiklik yapabilir</td></tr>
+    <tr><th scope="row">Yetki kuralları</th><td>Satır düzeyinde güvenlik (RLS): ziyaretçi villaları okur, talep gönderir; yetkili danışman durumu değiştirir ve talepleri görür</td></tr>
+    <tr><th scope="row">Hareket kaydı</th><td>Her durum değişikliği veritabanı tetikleyicisiyle eski durum, yeni durum, yapan ve zamanla saklanır</td></tr>
+    <tr><th scope="row">Arayüz</th><td>Saf HTML, CSS ve JavaScript; telefon, tablet ve bilgisayara uyumlu</td></tr>
+    <tr><th scope="row">Kurulum</th><td>Veritabanı Claude'a MCP ile bağlanan Supabase bağlayıcısı üzerinden kuruldu ve güvenlik testleri yapıldı</td></tr>
+  </table></div>
+</div></section>
+
+</main>
+<footer data-ortak="alt"></footer>
+<script src="js/ortak.js?v=1"></script>
+</body>
+</html>

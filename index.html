@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pafta · Konut projeleri için satış yönetim yazılımı</title>
+<meta name="description" content="Pafta, konut projelerinde parsel parsel satış durumunu, görüşme taleplerini ve müşteri sitesini aynı veritabanında tutar. Hayali bir şirkettir; portföy çalışmasıdır.">
+<link rel="stylesheet" href="css/temel.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<header data-ortak="ust"></header>
+<main id="icerik">
+
+<section class="giris-bolum">
+  <div class="kap giris-izgara">
+    <div>
+      <h1>Satış ofisinizin paftası, tek ekranda.</h1>
+      <p class="giris-alt">Pafta, konut projelerinde her parselin satış durumunu, gelen görüşme taleplerini ve müşteri sitesini aynı veritabanında tutar. Danışman bir villayı satıldı olarak işaretlediğinde, sitede de aynı saniyede satılmış görünür.</p>
+      <div class="eylemler">
+        <a class="dugme" href="panel/">Panele giriş yapın</a>
+        <a class="dugme dugme-acik" href="#nasil-calisir">Nasıl çalıştığını görün</a>
+      </div>
+    </div>
+    <figure class="canli-pafta" style="margin:0">
+      <div class="canli-pafta-ust">
+        <strong>Gökçekoy Villaları</strong>
+        <p class="canli-rozet" data-durum="baglaniyor"><i aria-hidden="true"></i><span>Bağlanıyor</span></p>
+      </div>
+      <div id="canliPafta"></div>
+      <dl class="canli-pafta-alt">
+        <div class="satista"><dt>Satışta</dt><dd data-canli="satista">–</dd></div>
+        <div class="rezerve"><dt>Rezerve</dt><dd data-canli="rezerve">–</dd></div>
+        <div class="satildi"><dt>Satıldı</dt><dd data-canli="satildi">–</dd></div>
+      </dl>
+      <figcaption class="canli-not">Bu çizim bir görsel değil: Gökçekoy'un satış paneliyle aynı veritabanından okunuyor. Panelde bir parsel değişince burada da değişir.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bolum" id="nasil-calisir">
+  <div class="kap">
+    <div class="bolum-baslik">
+      <h2>Bir satış, üç ekran, aynı saniye.</h2>
+      <p>Satış ofisinde, veritabanında ve müşterinin telefonunda ne olduğunu adım adım izleyin.</p>
+    </div>
+    <div class="anlatim">
+      <ol class="adimlar">
+        <li class="adim" data-adim="1"><h3>Danışman parseli seçer</h3><p>Panelde projenin vaziyet planı açılır. Her parsel rengiyle durumunu gösterir: satışta, rezerve ya da satıldı.</p></li>
+        <li class="adim" data-adim="2"><h3>Durumu değiştirir</h3><p>Tek dokunuşla V09 "Satıldı" olur. Panel yalnızca yetkili danışmanların değişiklik yapmasına izin verir.</p></li>
+        <li class="adim" data-adim="3"><h3>Değişiklik kayda geçer</h3><p>Yeni durum veritabanına yazılır. Kim, neyi, ne zaman değiştirdi; hepsi hareket kaydında saklanır.</p></li>
+        <li class="adim" data-adim="4"><h3>Müşteri sitesi aynı anda güncellenir</h3><p>Sitedeki satış planı sayfa yenilenmeden değişir, ziyaretçi kısa bir duyuruyla haberdar olur. Satılmış villaya artık talep gelmez.</p></li>
+        <li class="adim" data-adim="5"><h3>Talep panele düşer</h3><p>Siteden gönderilen görüşme talebi danışmanın ekranında anında belirir. Arandı, kapandı gibi durumlarla takip edilir.</p></li>
+      </ol>
+      <div class="sahne" id="sahne" data-adim="1" aria-hidden="true">
+        <div class="sahne-ic">
+          <div class="ekran">
+            <p class="ekran-ust">Pafta Satış Paneli <span>danışman</span></p>
+            <div class="mini-panel"></div>
+            <div class="mini-secim"><b>Satışta</b><b>Rezerve</b><b>Satıldı</b></div>
+            <p class="mini-talep"><strong>Yeni talep: Villa V11</strong>Hafta sonu yerinde görmek istiyoruz.</p>
+          </div>
+          <div class="veritabani">
+            <svg viewBox="0 0 40 46"><ellipse cx="20" cy="8" rx="17" ry="6"/><path d="M3 8v30c0 3.3 7.6 6 17 6s17-2.7 17-6V8"/><path d="M3 23c0 3.3 7.6 6 17 6s17-2.7 17-6" fill="none"/></svg>
+            <span>Veritabanı</span>
+            <i class="akis"></i>
+          </div>
+          <div class="telefon">
+            <div class="ekran">
+              <p class="ekran-ust">gokcekoy</p>
+              <div class="mini-tel"></div>
+              <p class="tel-duyuru">Villa V09 az önce satıldı.</p>
+              <div class="tel-form"><span>Görüşme talebi</span><i></i><i></i><b>Gönder</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="sahne-not" id="sahneNot"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kap">
+    <div class="bolum-baslik">
+      <h2>Satış ofisinin günlük işi için yapıldı.</h2>
+      <p>Excel listeleri, WhatsApp grupları ve güncellenmeyi bekleyen web sitesi yerine tek bir kaynak.</p>
+    </div>
+    <div class="ozellikler">
+      <article class="ozellik"><h3>Vaziyet planı üzerinden yönetim</h3><p>Liste yerine projenin kendi planı. Danışman parsele dokunur, durumu değiştirir.</p></article>
+      <article class="ozellik"><h3>Canlı müşteri sitesi</h3><p>Proje sitesi satış durumunu panelden okur. Satılmış villa sitede satışta görünmeye devam etmez.</p></article>
+      <article class="ozellik"><h3>Görüşme talepleri</h3><p>Siteden gelen talepler villa numarasıyla birlikte panele düşer, durumları takip edilir.</p></article>
+      <article class="ozellik"><h3>Hareket kaydı</h3><p>Her durum değişikliği kim tarafından ve ne zaman yapıldığıyla saklanır.</p></article>
+      <article class="ozellik"><h3>Yetki kuralları</h3><p>Ziyaretçi görür ama değiştiremez; yalnızca listedeki danışmanlar düzenler. Kurallar veritabanının kendisinde tanımlıdır.</p></article>
+      <article class="ozellik"><h3>Telefonda da çalışır</h3><p>Panel ve müşteri sitesi telefon ekranına göre tasarlandı. Saha ofisinde tabletle kullanılabilir.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kap">
+    <div class="bolum-baslik">
+      <h2>Rakamlar da canlı.</h2>
+      <p>Aşağıdaki sayılar Gökçekoy Villaları'nın şu anki satış durumudur ve panelle aynı kaynaktan gelir.</p>
+    </div>
+    <dl class="rakamlar">
+      <div><dt>parsel</dt><dd data-canli="toplam">–</dd></div>
+      <div><dt>satılan villa</dt><dd data-canli="satildi">–</dd></div>
+      <div><dt>rezerve villa</dt><dd data-canli="rezerve">–</dd></div>
+      <div><dt>satış oranı</dt><dd data-canli="oran">–</dd></div>
+    </dl>
+    <p class="rakam-not"><span class="canli-rozet" data-durum="baglaniyor"><i aria-hidden="true"></i><span>Bağlanıyor</span></span></p>
+  </div>
+</section>
+
+<section class="bolum kapanis">
+  <div class="kap">
+    <div class="bolum-baslik">
+      <h2>Kendiniz deneyin.</h2>
+      <p>Gökçekoy Villaları sitesini telefonda açık tutun, panelde bir parseli değiştirin ve sitenin nasıl güncellendiğini izleyin.</p>
+    </div>
+    <div class="eylemler">
+      <a class="dugme" href="panel/">Panele giriş yapın</a>
+      <a class="dugme dugme-acik" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu">Gökçekoy sitesini açın</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer data-ortak="alt"></footer>
+<script src="js/supabase.js"></script>
+<script src="js/baglanti.js?v=1"></script>
+<script src="js/ortak.js?v=1"></script>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>

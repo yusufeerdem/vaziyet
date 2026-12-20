@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sık sorulanlar · Pafta</title>
+<meta name="description" content="Pafta Satış Paneli hakkında sık sorulan sorular: giriş, canlı güncelleme, görüşme talepleri, güvenlik.">
+<link rel="stylesheet" href="css/temel.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe atla</a>
+<header data-ortak="ust"></header>
+<main id="icerik">
+
+<section class="sayfa-basi"><div class="kap">
+  <h1>Sık sorulanlar</h1>
+  <p>Panel, canlı güncelleme, talepler ve güvenlik hakkında merak edilenler.</p>
+</div></section>
+<section class="bolum"><div class="kap">
+  <div class="sss-arama" role="search">
+    <label for="sssAra">Soru veya kelime arayın</label>
+    <input type="search" id="sssAra" placeholder="ör. satıldı, telefon, güvenlik" autocomplete="off">
+    <p class="sss-sonuc" id="sssSonuc" aria-live="polite"></p>
+  </div>
+  <div class="sss-duzen">
+    <nav class="sss-kategoriler" aria-label="Kategoriler"><a href="#baslangic">Başlarken (3)</a><a href="#canli">Canlı güncelleme (3)</a><a href="#talepler">Görüşme talepleri (2)</a><a href="#guvenlik">Güvenlik ve veriler (3)</a></nav>
+    <div id="sssListe"><section class="sss-grup"><h2 id="baslangic">Başlarken</h2><details><summary>Pafta nedir?</summary><p>Konut projelerinde satış ofisinin kullandığı bir yönetim ekranıdır. Villaların satış durumu, görüşme talepleri ve projenin tanıtım sitesi aynı veritabanından beslenir.</p></details><details><summary>Panele kimler girebilir?</summary><p>Yalnızca yetkili danışman listesine eklenmiş e-posta adresleri. Listede olmayan biri giriş yapsa bile villa durumunu değiştiremez ve talepleri göremez.</p></details><details><summary>Telefondan kullanılabilir mi?</summary><p>Evet. Panel telefon ekranına göre düzenlenir; vaziyet planı telefonda yana kaydırılarak kullanılır, böylece parseller parmakla seçilebilecek büyüklükte kalır.</p></details></section><section class="sss-grup"><h2 id="canli">Canlı güncelleme</h2><details><summary>Bir villayı satıldı yaptığımda site ne kadar sürede güncellenir?</summary><p>Genellikle bir saniyeden kısa sürede. Site açık olan ziyaretçiler sayfayı yenilemeden değişikliği görür ve kısa bir duyuruyla haberdar olur.</p></details><details><summary>İnternet bağlantısı koparsa ne olur?</summary><p>Panelin üst kısmındaki işaret Canlı yerine Bağlantı koptu olur. Müşteri sitesi son bilinen listeyle çalışmayı sürdürür; bağlantı gelince güncel duruma geçer.</p></details><details><summary>Yanlışlıkla durum değiştirirsem geri alabilir miyim?</summary><p>Evet, parseli seçip doğru durumu yeniden işaretlemeniz yeterli. Her iki değişiklik de hareket kaydında görünür.</p></details></section><section class="sss-grup"><h2 id="talepler">Görüşme talepleri</h2><details><summary>Siteden gelen talepler nereye düşer?</summary><p>Panelin Görüşme talepleri bölümüne. Yeni talepler işaretlenir ve sayısı başlığın yanında gösterilir.</p></details><details><summary>Satılmış bir villa için talep gelebilir mi?</summary><p>Hayır. Satılan villa sitedeki form listesinden anında kalkar; rezerve villalar için ziyaretçi sıraya girebilir.</p></details></section><section class="sss-grup"><h2 id="guvenlik">Güvenlik ve veriler</h2><details><summary>Veriler nerede saklanıyor?</summary><p>Frankfurt bölgesindeki bir PostgreSQL veritabanında. Yetki kuralları uygulamada değil veritabanının kendisinde tanımlıdır; arayüz atlatılsa bile kurallar geçerlidir.</p></details><details><summary>Ziyaretçiler neye erişebilir?</summary><p>Yalnızca villaların satış durumunu okuyabilir ve görüşme talebi gönderebilir. Başkalarının taleplerini göremez, durum değiştiremez.</p></details><details><summary>Kim, neyi değiştirdi, görülebilir mi?</summary><p>Evet. Her durum değişikliği yapan kişinin e-postası ve zamanıyla hareket kaydına yazılır.</p></details></section>
+      <p class="bos" id="sssBos" hidden>Aradığınız cevabı bulamadık. <a href="iletisim.html">Bize yazın</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer data-ortak="alt"></footer>
+<script src="js/ortak.js?v=1"></script>
+<script src="js/sss.js?v=1"></script>
+</body>
+</html>

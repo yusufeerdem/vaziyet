@@ -1,0 +1,82 @@
+/* Pafta – ortak temel: yazı tipi, renkler, sıfırlama
+   Tasarım fikri: tapu paftası / kadastro haritası. İnce ızgara, mürekkep çizgi,
+   kadastro mavisi vurgu, harita kâğıdı zemin. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-ext-standard-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-standard-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Renkler */
+  --kagit: #ECEEE8;       /* harita kâğıdı */
+  --yuzey: #F7F8F4;       /* çalışma yüzeyi */
+  --murekkep: #17201B;    /* metin ve çizim */
+  --soluk: #5A635D;       /* ikincil metin */
+  --cizgi: #C7CCC3;       /* ızgara ve ayraç */
+  --kadastro: #2645A0;    /* vurgu: kadastro mavisi */
+  --kadastro-acik: #DCE3F5;
+  /* Satış durumları */
+  --satista: #2E7650;
+  --rezerve: #A8721A;
+  --satildi: #8A908B;
+  --hata: #B3261E;
+
+  --yazi: "Archivo", system-ui, sans-serif;
+  --genis: 118%;          /* başlıklarda geniş harf (pafta yazısı) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--yazi); font-size: 1rem; line-height: 1.5;
+  color: var(--murekkep); background: var(--kagit);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { font-stretch: var(--genis); font-weight: 640; line-height: 1.15; margin: 0; letter-spacing: -0.005em; }
+p { margin: 0; }
+a { color: var(--kadastro); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--kadastro); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.kelime-isareti {
+  font-stretch: 125%; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.02em;
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+/* Kelime işareti: parsel köşesi işareti */
+.kelime-isareti::before {
+  content: ""; width: .8em; height: .8em; border: 2px solid currentColor;
+  border-right-color: transparent; border-bottom-color: transparent;
+}
+
+.dugme {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .6rem 1.2rem; border: 1px solid var(--murekkep);
+  background: var(--murekkep); color: var(--yuzey); border-radius: 2px;
+  font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.dugme:hover { background: var(--kadastro); border-color: var(--kadastro); }
+.ince-dugme {
+  display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .8rem;
+  border: 1px solid var(--cizgi); background: transparent; border-radius: 2px;
+  font-size: .875rem; cursor: pointer; text-decoration: none; color: var(--murekkep);
+}
+.ince-dugme:hover { border-color: var(--murekkep); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Klavye kullanıcıları için "içeriğe atla" bağlantısı */
+.atla { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--murekkep); color: var(--yuzey); padding: .6rem 1rem; }
+.atla:focus { top: 1rem; }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satış Paneli · Pafta</title>
+<meta name="description" content="Pafta Satış Paneli: konut projelerinde villa satış durumunu ve görüşme taleplerini tek ekrandan, canlı yönetin. Hayali bir projedir.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/temel.css?v=1">
+<link rel="stylesheet" href="panel.css?v=1">
+</head>
+<body class="panel">
+
+<!-- Giriş ekranı -->
+<section class="giris" id="girisEkrani" aria-labelledby="girisBaslik">
+  <div class="giris-kutu">
+    <p class="kelime-isareti">Pafta</p>
+    <h1 id="girisBaslik">Satış paneline giriş</h1>
+    <p class="giris-aciklama">Proje danışmanları villa durumlarını ve görüşme taleplerini buradan yönetir.</p>
+    <form id="girisFormu" novalidate>
+      <label class="alan">E-posta
+        <input type="email" name="eposta" autocomplete="username" required>
+      </label>
+      <label class="alan">Şifre
+        <input type="password" name="sifre" autocomplete="current-password" required>
+      </label>
+      <p class="hata" id="girisHata" role="alert" hidden></p>
+      <button type="submit" class="dugme">Giriş yap</button>
+    </form>
+    <p class="giris-not">Pafta ve Gökçekoy Villaları hayali projelerdir; panel portföy çalışması olarak hazırlanmıştır.</p>
+  </div>
+</section>
+
+<!-- Panel -->
+<div class="uygulama" id="uygulama" hidden>
+  <header class="ust">
+    <div class="ust-sol">
+      <p class="kelime-isareti">Pafta</p>
+      <p class="proje-adi">Gökçekoy Villaları <span>Satış paneli</span></p>
+    </div>
+    <div class="ust-sag">
+      <p class="canli" id="canliDurum" data-durum="baglaniyor"><i aria-hidden="true"></i><span>Bağlanıyor</span></p>
+      <p class="kullanici" id="kullanici"></p>
+      <a class="ince-dugme" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu" target="_blank" rel="noopener">Müşteri sitesini aç</a>
+      <button type="button" class="ince-dugme" id="cikis">Çıkış</button>
+    </div>
+  </header>
+
+  <p class="yetki-uyari" id="yetkiUyari" role="alert" hidden>
+    Bu hesap panelde yetkili değil. Villa durumlarını görebilirsiniz ama değiştiremezsiniz.
+  </p>
+
+  <main class="duzen">
+    <section class="ozet" aria-label="Satış özeti">
+      <dl id="ozet"></dl>
+    </section>
+
+    <section class="harita-alani" aria-labelledby="haritaBaslik">
+      <div class="bolum-ust">
+        <h2 id="haritaBaslik">Vaziyet planı</h2>
+        <p class="ipucu">Durumunu değiştirmek için bir parsel seçin.</p>
+      </div>
+      <div class="harita" id="harita"></div>
+      <ul class="lejant" id="lejant"></ul>
+    </section>
+
+    <aside class="duzenleyici" id="duzenleyici" aria-live="polite" aria-labelledby="secimBaslik"></aside>
+
+    <section class="talepler" aria-labelledby="talepBaslik">
+      <div class="bolum-ust">
+        <h2 id="talepBaslik">Görüşme talepleri</h2>
+        <p class="sayi-rozet" id="yeniTalepSayisi" hidden></p>
+      </div>
+      <ol class="talep-listesi" id="talepListesi"></ol>
+    </section>
+
+    <section class="hareketler" aria-labelledby="hareketBaslik">
+      <div class="bolum-ust"><h2 id="hareketBaslik">Son hareketler</h2></div>
+      <ol class="hareket-listesi" id="hareketListesi"></ol>
+    </section>
+  </main>
+</div>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="../js/supabase.js"></script>
+<script src="../js/baglanti.js?v=1"></script>
+<script src="panel.js?v=1"></script>
+</body>
+</html>
