@@ -2,8 +2,8 @@
 
 > Hayali bir PropTech şirketi ve **gerçekten çalışan** ürünü. Portföy çalışmasıdır.
 
-**Canlı site:** https://yusufeerdem.github.io/Pafta/
-**Satış paneli:** https://yusufeerdem.github.io/Pafta/panel/
+**Canlı site:** https://yusufeerdem.github.io/pafta/
+**Satış paneli:** https://yusufeerdem.github.io/pafta/panel/
 **Müşteri projesi:** https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/
 
 ![Ana sayfa](docs/ana-sayfa.jpg)
