@@ -1,6 +1,6 @@
 # Proje: Vaziyet – konut projeleri için canlı satış paneli (hayali PropTech şirketi)
 
-Depo adı `pafta` (ilk adı); marka adı **Vaziyet**.
+Depo ve marka adı: **vaziyet** (site: yusufeerdem.github.io/vaziyet/). İlk adı Pafta idi.
 
 ## Proje hakkında
 Hayali bir PropTech şirketinin kurumsal sitesi ve çalışan ürünü (Satış Paneli).

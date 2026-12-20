@@ -1,5 +1,5 @@
 # Vaziyet kurumsal sitesinin iç sayfalarını üretir (ortak baş ve son kısım tek yerde).
-# Çalıştırma: python3 araclar/sayfalar.py   (pafta klasöründe)
+# Çalıştırma: python3 araclar/sayfalar.py   (proje klasöründe)
 SURUM = "2"
 
 def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
