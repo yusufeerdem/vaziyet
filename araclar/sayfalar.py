@@ -84,7 +84,7 @@ sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan proje: G�
   <p>Vaziyet'in canlı çalıştığı proje. Hepsi hayalidir; panel ve site gerçekten birbirine bağlıdır.</p>
 </div></section>
 <section class="bolum"><div class="kap vaka">
-  <a href="{GOKCEKOY}"><img src="img/gokcekoy.jpg" alt="Gökçekoy Villaları sitesinin ana sayfası: deniz kıyısında villa ve slogan" loading="lazy"></a>
+  <a href="{GOKCEKOY}"><img src="img/gokcekoy.jpg" alt="Gökçekoy Villaları sitesinin sinematik girişi: koyun kuşbakışı görüntüsü ve slogan" loading="lazy"></a>
   <div>
     <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Gökçekoy Villaları</h2>
     <p class="kucuk-not" style="margin:.5rem 0 1.5rem">Ege kıyısı, 24 villa, 3 villa tipi</p>
