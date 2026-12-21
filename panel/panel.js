@@ -128,13 +128,91 @@ function ozetiCiz() {
 function haritayiCiz() {
   $("harita").innerHTML = planSvg(durum.villalar, { etkilesimli: true, aciklama: "Gökçekoy Villaları vaziyet planı, 24 parsel" });
   $("harita").querySelectorAll(".parsel").forEach((p) => {
-    p.addEventListener("click", () => sec(p.dataset.no));
+    p.addEventListener("click", (e) => { e.stopPropagation(); sec(p.dataset.no); hizliKutuyuAc(p.dataset.no); });
     p.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec(p.dataset.no); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec(p.dataset.no); hizliKutuyuAc(p.dataset.no, true); }
     });
   });
   $("lejant").innerHTML = Object.entries(DURUMLAR).map(([k, ad]) => `<li class="${k}"><i></i>${ad}</li>`).join("");
 }
+
+// ---------- Parselin üstünde açılan hızlı durum kutusu ----------
+// Tıklanan parselin hemen üstünde (yer yoksa altında) açılır; durum tek dokunuşla değişir.
+// Telefonda aşağı kaydırıp düzenleyiciyi aramak gerekmez; masaüstünde sağdaki ayrıntı kartı da kalır.
+let hizliNo = null, hizliKapatZamani;
+
+function hizliKutu() {
+  let k = $("hizliKutu");
+  if (!k) {
+    k = document.createElement("div");
+    k.id = "hizliKutu";
+    k.className = "hizli-kutu";
+    k.setAttribute("role", "dialog");
+    k.hidden = true;
+    document.querySelector(".harita-karti").appendChild(k);
+    k.addEventListener("click", (e) => e.stopPropagation());
+    k.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); hizliKutuyuKapat(true); } });
+  }
+  return k;
+}
+
+function hizliKutuyuAc(no, klavyeyle) {
+  clearTimeout(hizliKapatZamani);
+  const k = hizliKutu(), v = durum.villalar.find((x) => x.no === no);
+  if (!v) return;
+  const t = TIPLER[v.tip];
+  hizliNo = no;
+  k.setAttribute("aria-label", `${v.no} için satış durumu`);
+  k.innerHTML = `
+    <div class="hizli-ust"><strong>${kacis(v.no)}</strong><span>${t.ad}, ${t.oda}</span><span class="hizli-fiyat">${tl(t.fiyat)}</span></div>
+    <div class="hizli-secenekler">
+      ${Object.entries(DURUMLAR).map(([d, ad]) => `
+        <button type="button" class="hizli-secenek" data-durum="${d}" aria-pressed="${v.durum === d}" ${durum.yetkili ? "" : "disabled"}>
+          <i aria-hidden="true"></i>${ad}</button>`).join("")}
+    </div>
+    ${durum.yetkili ? "" : `<p class="hizli-not">Değiştirmek için yetkili danışman olmalısınız.</p>`}`;
+  k.querySelectorAll(".hizli-secenek").forEach((b) => b.addEventListener("click", async () => {
+    if (b.getAttribute("aria-pressed") === "true") { hizliKutuyuKapat(true); return; }
+    k.querySelectorAll(".hizli-secenek").forEach((x) => (x.disabled = true));
+    await durumuDegistir(no, b.dataset.durum);
+    hizliKutuyuAc(no);                       // yeni durumu göster
+    hizliKapatZamani = setTimeout(() => hizliKutuyuKapat(true), 900);
+  }));
+  k.hidden = false;
+  hizliKutuyuYerlestir();
+  if (klavyeyle) (k.querySelector('[aria-pressed="true"]') || k.querySelector("button"))?.focus();
+}
+
+function hizliKutuyuYerlestir() {
+  const k = $("hizliKutu");
+  if (!k || k.hidden || !hizliNo) return;
+  const p = $("harita").querySelector(`.parsel[data-no="${hizliNo}"]`);
+  if (!p) return;
+  const kart = document.querySelector(".harita-karti").getBoundingClientRect();
+  const r = p.getBoundingClientRect(), g = k.offsetWidth, y = k.offsetHeight;
+  const sol = Math.min(Math.max(r.left + r.width / 2 - kart.left - g / 2, 8), kart.width - g - 8);
+  let ust = r.top - kart.top - y - 10, altta = false;
+  if (ust < 8) { ust = r.bottom - kart.top + 10; altta = true; }
+  k.style.left = sol + "px";
+  k.style.top = ust + "px";
+  k.classList.toggle("altta", altta);
+  // küçük ok, kutu kenara yaslansa da parseli göstersin
+  k.style.setProperty("--ok", Math.min(Math.max(r.left + r.width / 2 - kart.left - sol, 16), g - 16) + "px");
+}
+
+function hizliKutuyuKapat(odakGeri) {
+  const k = $("hizliKutu");
+  if (!k || k.hidden) return;
+  const no = hizliNo;
+  k.hidden = true; hizliNo = null;
+  if (odakGeri && no && k.contains(document.activeElement))
+    $("harita").querySelector(`.parsel[data-no="${no}"]`)?.focus();
+}
+
+document.addEventListener("click", () => hizliKutuyuKapat(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") hizliKutuyuKapat(true); });
+addEventListener("resize", hizliKutuyuYerlestir);
+$("harita").addEventListener("scroll", hizliKutuyuYerlestir, { passive: true });
 
 // Tek bir parselin rengini güncelle (bütün planı yeniden çizmeden)
 function parseliGuncelle(no, parla) {
@@ -201,6 +279,7 @@ function villaGeldi(kayit, parla) {
   const degisti = v.durum !== kayit.durum;
   Object.assign(v, kayit);
   parseliGuncelle(v.no, parla && degisti);
+  if (hizliNo === v.no && !$("hizliKutu").hidden) hizliKutuyuAc(v.no);
   ozetiCiz();
   if (durum.secili === v.no) duzenleyiciyiCiz();
 }

@@ -13,7 +13,7 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 |---|---|
 | `index.html` | Ana sayfa: canlı plan (veritabanından), kaydırmalı "Nasıl çalışır" anlatımı, özellikler, canlı rakamlar |
 | `urun.html`, `projeler.html`, `sss.html`, `hakkimizda.html`, `iletisim.html`, `kvkk.html` | İç sayfalar; `araclar/sayfalar.py` ile üretilir |
-| `panel/` | Satış Paneli: giriş, vaziyet planı, durum değiştirme, talepler, hareket kaydı |
+| `panel/` | Satış Paneli: giriş, vaziyet planı (parsele dokununca üstünde açılan hızlı durum kutusu), talepler, hareket kaydı, Claude bağlantısı |
 | `css/temel.css` | Renkler, yazı tipi, düğmeler (panel ve site ortak) |
 | `css/site.css` | Kurumsal site tasarımı |
 | `js/baglanti.js` | Supabase bağlantısı ve villa tipleri |
