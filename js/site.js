@@ -21,6 +21,14 @@ function canliCiz(degisen) {
     yer.innerHTML = planSvg(canliListe, { izgara: false, aciklama: `Gökçekoy Villaları: ${sayVilla(canliListe, "satista")} satışta, ${sayVilla(canliListe, "rezerve")} rezerve, ${sayVilla(canliListe, "satildi")} satıldı` });
     if (degisen) yer.querySelector(`[data-no="${degisen}"]`)?.classList.add("parla");
   }
+  // "Claude ile sorun" bölümündeki örnek cevap, satıştaki Poyraz villalarını canlı listeden yazar
+  const poyraz = document.getElementById("sohbetPoyraz");
+  if (poyraz) {
+    const nolar = canliListe.filter((v) => v.tip === "poyraz" && v.durum === "satista").map((v) => v.no);
+    poyraz.textContent = !nolar.length ? "Şu anda satışta Poyraz kalmadı."
+      : nolar.length === 1 ? `1 Poyraz satışta: ${nolar[0]}. 5+1, 420 m² ve ₺68.000.000.`
+      : `${nolar.length} Poyraz satışta: ${nolar.slice(0, -1).join(", ")} ve ${nolar.at(-1)}. ${nolar.length === 2 ? "İkisi de" : "Hepsi"} 5+1, 420 m² ve ₺68.000.000.`;
+  }
   document.querySelectorAll("[data-canli]").forEach((e) => {
     const k = e.dataset.canli, toplam = canliListe.length;
     if (k === "oran") e.textContent = "%" + Math.round(sayVilla(canliListe, "satildi") / toplam * 100);

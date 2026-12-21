@@ -3,7 +3,9 @@
 // Değişiklikler veritabanına yazılır; aynı değişiklik canlı kanaldan hem bu panele
 // hem de müşteri sitesine (Gökçekoy) aynı anda ulaşır.
 
-const durum = { villalar: [], talepler: [], hareketler: [], secili: null, yetkili: false, kanal: null };
+const durum = { villalar: [], talepler: [], hareketler: [], anahtarlar: [], secili: null, yetkili: false, kanal: null };
+// Claude'un bağlanacağı MCP sunucusu (Supabase Edge Function). Anahtar adresin sonuna eklenir.
+const MCP_ADRESI = PAFTA_URL + "/functions/v1/vaziyet-mcp/";
 
 const $ = (id) => document.getElementById(id);
 
@@ -78,9 +80,10 @@ async function uygulamayiBaslat(oturum) {
   ozetiCiz();
   talepleriCiz();
   hareketleriCiz();
+  anahtarlariYukle();
   sec(durum.secili || durum.villalar.find((x) => x.durum === "satista")?.no || "V01");
   canliKanalaBaglan();
-  setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); }, 30000);
+  setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); anahtarlariYukle(); }, 30000);
 }
 
 // ---------- Özet (KPI kartları) ve tiplere göre dağılım ----------
@@ -252,10 +255,71 @@ function hareketleriCiz() {
       <span class="hareket-no">${kacis(h.villa_no)}</span>
       <span><span class="etiket ${kacis(h.eski_durum)}">${DURUMLAR[h.eski_durum] || "?"}</span>
         <span class="ok" aria-label="durumundan">→</span>
-        <span class="etiket ${kacis(h.yeni_durum)}">${DURUMLAR[h.yeni_durum] || "?"}</span></span>
+        <span class="etiket ${kacis(h.yeni_durum)}">${DURUMLAR[h.yeni_durum] || "?"}</span>
+        ${h.yapan ? `<span class="hareket-yapan${h.yapan.startsWith("Claude") ? " claude" : ""}">${kacis(h.yapan)}</span>` : ""}</span>
       <span class="hareket-zaman">${onceYaz(h.zaman)}</span>
     </li>`).join("");
 }
+
+// ---------- Claude bağlantısı (MCP anahtarları) ----------
+async function anahtarlariYukle() {
+  if (!durum.yetkili) { anahtarlariCiz(); return; }
+  const { data, error } = await pafta.from("mcp_anahtarlari")
+    .select("id, ad, onek, olusturma, son_kullanim, iptal").order("olusturma", { ascending: false });
+  if (!error) durum.anahtarlar = data;
+  anahtarlariCiz();
+}
+
+function anahtarlariCiz() {
+  const liste = $("anahtarListesi");
+  $("anahtarFormu").querySelectorAll("input, button").forEach((e) => (e.disabled = !durum.yetkili));
+  if (!durum.yetkili) { liste.innerHTML = `<li class="bos">Bağlantıları yalnızca yetkili danışmanlar yönetir.</li>`; return; }
+  if (!durum.anahtarlar.length) { liste.innerHTML = `<li class="bos">Henüz bağlantı yok. Yukarıdan ilk adresi oluşturun.</li>`; return; }
+  liste.innerHTML = durum.anahtarlar.map((a) => `
+    <li class="anahtar${a.iptal ? " kapali" : ""}">
+      <div>
+        <p class="anahtar-ad">${kacis(a.ad)}</p>
+        <p class="anahtar-bilgi"><code>${kacis(a.onek)}…</code>
+          ${a.iptal ? "Kapatıldı" : a.son_kullanim ? `Claude son kullanım: ${onceYaz(a.son_kullanim)}` : "Henüz kullanılmadı"}</p>
+      </div>
+      ${a.iptal ? "" : `<button type="button" class="dugme dugme-ikincil kucuk" data-id="${a.id}" aria-label="${kacis(a.ad)} bağlantısını kapat">Kapat</button>`}
+    </li>`).join("");
+  liste.querySelectorAll("button[data-id]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    const { error } = await pafta.rpc("mcp_anahtari_iptal", { p_id: b.dataset.id });
+    if (error) { bildir("Bağlantı kapatılamadı: " + error.message); b.disabled = false; return; }
+    bildir("Bağlantı kapatıldı. Bu adresle Claude artık bağlanamaz.");
+    anahtarlariYukle();
+  }));
+}
+
+$("anahtarFormu").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const ad = e.target.ad.value.trim();
+  if (ad.length < 2) { bildir("Bağlantıya en az 2 harflik bir ad verin."); e.target.ad.focus(); return; }
+  const dugme = e.target.querySelector("button");
+  dugme.disabled = true;
+  const { data, error } = await pafta.rpc("mcp_anahtari_olustur", { p_ad: ad });
+  dugme.disabled = false;
+  if (error) { bildir("Adres oluşturulamadı: " + error.message); return; }
+  e.target.reset();
+  $("yeniAdresMetin").textContent = MCP_ADRESI + data;
+  $("yeniAdres").hidden = false;
+  $("adresKopyala").focus();
+  anahtarlariYukle();
+});
+
+$("adresKopyala").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("yeniAdresMetin").textContent);
+    bildir("Adres kopyalandı. Şimdi Claude'da özel bağlayıcı olarak ekleyin.");
+  } catch {
+    // Pano izni yoksa metni seçili bırak; kullanıcı kendisi kopyalar
+    const r = document.createRange(); r.selectNodeContents($("yeniAdresMetin"));
+    getSelection().removeAllRanges(); getSelection().addRange(r);
+    bildir("Adres seçildi; kopyalamak için Ctrl+C (telefonda Kopyala) kullanın.");
+  }
+});
 
 // ---------- Canlı kanal ----------
 function canliKanalaBaglan() {
@@ -274,6 +338,8 @@ function canliKanalaBaglan() {
       if (t) { Object.assign(t, p.new); talepleriCiz(); }
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "hareketler" }, (p) => {
+      if ((p.new.yapan || "").startsWith("Claude"))
+        bildir(`Claude, ${p.new.villa_no} villasını "${DURUMLAR[p.new.yeni_durum]}" yaptı.`);
       durum.hareketler.unshift(p.new);
       durum.hareketler = durum.hareketler.slice(0, 15);
       hareketleriCiz();

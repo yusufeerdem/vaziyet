@@ -22,7 +22,7 @@
 .hata { color: var(--hata); font-size: .9rem; }
 
 /* ---------- Düzen: yan menü + ana alan ---------- */
-.uygulama { display: grid; min-height: 100vh; }
+.uygulama { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
 @media (min-width: 1100px) { .uygulama { grid-template-columns: 248px minmax(0, 1fr); } }
 
 .yan {
@@ -30,7 +30,7 @@
   border-bottom: 1px solid var(--cizgi); background: var(--zemin); position: sticky; top: 0; z-index: 5;
 }
 .proje-secici { display: none; }
-.yan-menu { display: flex; gap: .25rem; overflow-x: auto; width: 100%; order: 3; scrollbar-width: none; }
+.yan-menu { display: flex; gap: .25rem; overflow-x: auto; width: 100%; min-width: 0; order: 3; scrollbar-width: none; }
 .yan-alt { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
 .yan-bag, .kullanici, .avatar { display: none; }
 @media (min-width: 1100px) {
@@ -189,3 +189,37 @@
 }
 .bildirim.gorunur { transform: none; opacity: 1; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Claude bağlantısı ---------- */
+.claude-karti { grid-column: 1 / -1; }
+.mcp-rozet { font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; color: var(--vurgu); background: var(--vurgu-zemin); border: 1px solid rgba(139,156,255,.3); }
+.claude-izgara { display: grid; gap: 1.5rem; }
+@media (min-width: 1100px) { .claude-izgara { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; } }
+.claude-adimlar { margin: 0 0 1.25rem; padding: 0; list-style: none; counter-reset: adim; display: grid; gap: .75rem; }
+.claude-adimlar li { counter-increment: adim; position: relative; padding-left: 2.3rem; min-height: 1.6rem; font-size: .88rem; color: var(--soluk); line-height: 1.6; }
+.claude-adimlar li::before { content: counter(adim); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 8px; background: var(--yuzey-3); color: var(--metin); font-size: .78rem; font-weight: 600; }
+.claude-adimlar strong { color: var(--metin); font-weight: 600; display: block; }
+.claude-adimlar b { color: var(--metin); font-weight: 550; }
+.claude-form { display: grid; gap: .75rem; }
+@media (min-width: 760px) { .claude-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+.yeni-adres { margin-top: 1rem; padding: 1rem; border-radius: 12px; border: 1px solid rgba(139,156,255,.35); background: var(--vurgu-zemin); }
+.yeni-adres-baslik { font-weight: 600; font-size: .9rem; margin-bottom: .6rem; }
+.adres-kutu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; }
+.adres-kutu code { font: .78rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; padding: .6rem .7rem; border-radius: 8px; background: var(--zemin); border: 1px solid var(--cizgi); user-select: all; }
+.yeni-adres-not { margin-top: .6rem; font-size: .8rem; color: var(--soluk); }
+.claude-alt-baslik { font-size: .82rem; font-weight: 600; color: var(--soluk); margin: 1.5rem 0 .6rem; }
+.claude-ornek .claude-alt-baslik:first-child { margin-top: 0; }
+.anahtar-listesi, .ornek-sorular, .arac-listesi { list-style: none; margin: 0; padding: 0; }
+.anahtar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--cizgi); }
+.anahtar:first-child { border-top: 0; }
+.anahtar-ad { font-weight: 550; font-size: .9rem; }
+.anahtar-bilgi { font-size: .78rem; color: var(--sonuk); display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .15rem; }
+.anahtar-bilgi code { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--soluk); }
+.anahtar.kapali { opacity: .55; }
+.dugme.kucuk { padding: .35rem .8rem; font-size: .8rem; }
+.ornek-sorular { display: grid; gap: .5rem; }
+.ornek-sorular li { padding: .65rem .8rem; border-radius: 10px; background: var(--yuzey-2); border: 1px solid var(--cizgi); font-size: .88rem; }
+.arac-listesi { display: grid; gap: .6rem; font-size: .85rem; color: var(--soluk); }
+.arac-listesi span { display: block; color: var(--metin); font-weight: 600; font-size: .78rem; margin-bottom: .1rem; }
+.hareket-yapan { display: block; font-size: .72rem; color: var(--sonuk); margin-top: .15rem; }
+.hareket-yapan.claude { color: var(--vurgu); }

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0E13">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/temel.css?v=2">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -101,6 +101,31 @@
   </div>
 </section>
 
+<section class="bolum claude-bolum" id="claude">
+  <div class="kap claude-izgara">
+    <div class="bolum-baslik claude-metin">
+      <h2>Satış ofisinize Claude ile sorun.</h2>
+      <p>Vaziyet'in kendi MCP sunucusu var. Panelden bir bağlantı adresi alıp Claude'a eklediğinizde, Claude satış ofisinin canlı verisini okur ve istediğinizde villa durumunu sizin yerinize değiştirir.</p>
+      <ol class="claude-adimlar">
+        <li><strong>Adresi alın.</strong> Satış Paneli'nde "Claude bağlantısı" ekranından kişiye özel bir adres oluşturun.</li>
+        <li><strong>Claude'a ekleyin.</strong> Adresi Claude'da özel bağlayıcı olarak ekleyin; telefonda da bilgisayarda da çalışır.</li>
+        <li><strong>Konuşun.</strong> Rakamları sorun, talepleri özetletin, durum değiştirin. Her değişiklik hareket kaydına "Claude" olarak yazılır.</li>
+      </ol>
+      <p class="claude-not">Bağlantı adresleri şifre gibi saklanır, istendiği an kapatılır. Veritabanında adresin kendisi değil, yalnızca özeti tutulur.</p>
+    </div>
+    <figure class="sohbet kart" aria-label="Claude ile örnek bir konuşma">
+      <div class="sohbet-ust"><span>Claude</span><span class="sohbet-bag">Vaziyet bağlı</span></div>
+      <div class="mesaj kullanici">Gökçekoy'da satışta kaç Poyraz kaldı?</div>
+      <div class="arac"><i aria-hidden="true"></i>Vaziyet aracı kullanıldı: villaları listele</div>
+      <div class="mesaj claude" id="sohbetPoyraz">2 Poyraz satışta: V03 ve V06. İkisi de 5+1, 420 m² ve ₺68.000.000.</div>
+      <div class="mesaj kullanici">V06'yı rezerve et.</div>
+      <div class="arac"><i aria-hidden="true"></i>Vaziyet aracı kullanıldı: villa durumunu değiştir</div>
+      <div class="mesaj claude">V06 rezerve edildi. Satış paneli ve Gökçekoy'un sitesi şu anda yeni durumu gösteriyor.</div>
+      <figcaption>Örnek konuşma. İlk cevaptaki rakamlar veritabanından canlı gelir.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="bolum">
   <div class="kap">
     <div class="bolum-baslik">
@@ -136,6 +161,6 @@
 <script src="js/baglanti.js?v=2"></script>
 <script src="js/plan.js?v=2"></script>
 <script src="js/ortak.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

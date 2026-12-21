@@ -18,12 +18,27 @@ Siteden gönderilen görüşme talebi de panelde anında belirir.
 
 ![Satış paneli](docs/panel.jpg)
 
+## Claude ile konuşan satış ofisi (MCP sunucusu)
+Vaziyet'in kendi **MCP sunucusu** var. Danışman panelin "Claude bağlantısı" ekranından kişiye özel
+bir adres oluşturup Claude'a **özel bağlayıcı** olarak ekler. Sonra Claude'a Türkçe sorar:
+
+- "Satışta kaç Poyraz kaldı?" → Claude canlı veritabanından cevaplar.
+- "V06'yı rezerve et." → Claude durumu değiştirir; panel ve Gökçekoy sitesi anında güncellenir,
+  hareket kaydına "Claude (bağlantı adı)" yazılır.
+- "Bu haftaki talepleri özetle, her birine dönüş taslağı yaz." → Claude talepleri okuyup taslak hazırlar.
+
+Sunucu bir Supabase Edge Function'dır (`supabase/functions/vaziyet-mcp/`). Bağlantı adresleri
+veritabanında yalnızca SHA-256 özetiyle saklanır, panelden tek tıkla kapatılır; gizli veritabanı
+anahtarı koda yazılmaz.
+
 ## Mimari
 ```
  Vaziyet Satış Paneli┐                        ┌── Gökçekoy Villaları sitesi
  (yetkili danışman)   │   Supabase (Postgres)  │   (ziyaretçi: okur, talep gönderir)
                       ├──  villalar, talepler  ├──
  Vaziyet kurumsal ───┘   hareketler, RLS      └── canlı değişiklik yayını (Realtime)
+                              │
+                     Vaziyet MCP sunucusu ── Claude (özel bağlayıcı)
 ```
 - **Yetki kuralları veritabanında (RLS):** ziyaretçi villaları okur ve talep gönderir; yalnızca
   `yetkililer` listesindeki danışman durum değiştirir ve talepleri görür.

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0B0E13">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/temel.css?v=2">
-<link rel="stylesheet" href="panel.css?v=2">
+<link rel="stylesheet" href="panel.css?v=3">
 </head>
 <body class="panel">
 
@@ -48,6 +48,7 @@
       <a href="#haritaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l4-2 4 2 4-2v10l-4 2-4-2-4 2z"/><path d="M6 2v10M10 4v10"/></svg>Vaziyet planı</a>
       <a href="#talepBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-4 3z"/></svg>Talepler<span class="menu-sayi" id="menuTalepSayisi" hidden></span></a>
       <a href="#hareketBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>Hareketler</a>
+      <a href="#claudeBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 4.5 2M10 3.5 11.5 2M3 8h10M5 8V6a3 3 0 0 1 6 0v2M4 8v3a4 4 0 0 0 8 0V8"/></svg>Claude bağlantısı</a>
     </nav>
     <div class="yan-alt">
       <a class="yan-bag" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu" target="_blank" rel="noopener">Müşteri sitesini aç<span aria-hidden="true">↗</span></a>
@@ -102,6 +103,54 @@
         <div class="kart-ust"><h2 id="hareketBaslik">Son hareketler</h2></div>
         <ol class="hareket-listesi" id="hareketListesi"></ol>
       </section>
+
+      <!-- Claude bağlantısı: MCP sunucusu için kişisel bağlantı adresleri -->
+      <section class="kart claude-karti" aria-labelledby="claudeBaslik">
+        <div class="kart-ust">
+          <div>
+            <h2 id="claudeBaslik">Claude bağlantısı</h2>
+            <p class="ipucu">Bu satış ofisini Claude'a bağlayın. Claude sorularınızı canlı veriyle cevaplar, istediğinizde villa durumunu sizin yerinize değiştirir.</p>
+          </div>
+          <p class="mcp-rozet">MCP sunucusu</p>
+        </div>
+        <div class="claude-izgara">
+          <div>
+            <ol class="claude-adimlar">
+              <li><strong>Bağlantı adresi oluşturun.</strong> Her kişi ya da cihaz için ayrı adres açın; istediğiniz an kapatabilirsiniz.</li>
+              <li><strong>Claude'a ekleyin.</strong> Claude'da Plugins sayfasında <b>Add</b> ve <b>Add custom connector</b> seçin, adı "Vaziyet" yazıp adresi yapıştırın.</li>
+              <li><strong>Sorun.</strong> Sohbette Vaziyet bağlayıcısını açın ve satış ofisine sorar gibi yazın.</li>
+            </ol>
+            <form class="claude-form" id="anahtarFormu" novalidate>
+              <label class="alan">Bağlantının adı
+                <input name="ad" maxlength="60" placeholder="Örneğin: Satış müdürünün telefonu" autocomplete="off">
+              </label>
+              <button type="submit" class="dugme dugme-vurgu">Bağlantı adresi oluştur</button>
+            </form>
+            <div class="yeni-adres" id="yeniAdres" hidden>
+              <p class="yeni-adres-baslik">Bağlantı adresiniz hazır</p>
+              <div class="adres-kutu"><code id="yeniAdresMetin"></code><button type="button" class="dugme dugme-ikincil" id="adresKopyala">Kopyala</button></div>
+              <p class="yeni-adres-not">Bu adres yalnızca şimdi gösterilir ve bir şifre gibi korunmalıdır. Kaybederseniz kapatıp yenisini oluşturun.</p>
+            </div>
+            <h3 class="claude-alt-baslik">Açık bağlantılar</h3>
+            <ul class="anahtar-listesi" id="anahtarListesi"></ul>
+          </div>
+          <div class="claude-ornek">
+            <h3 class="claude-alt-baslik">Claude'a şunları sorabilirsiniz</h3>
+            <ul class="ornek-sorular">
+              <li>Satışta kaç Poyraz kaldı, hangileri?</li>
+              <li>Bu hafta gelen talepleri özetle, her birine bir dönüş mesajı taslağı yaz.</li>
+              <li>V06'yı rezerve et.</li>
+              <li>Satılan villaların toplam değeri ne, en çok hangi tip satılıyor?</li>
+              <li>Bugün villa durumlarında neler değişti?</li>
+            </ul>
+            <h3 class="claude-alt-baslik">Claude'un yapabildikleri</h3>
+            <ul class="arac-listesi">
+              <li><span>Okur</span>Satış özeti, villa listesi, görüşme talepleri, hareket kaydı</li>
+              <li><span>Değiştirir</span>Villa durumu, talep durumu; her değişiklik hareket kaydına "Claude" olarak yazılır</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 </div>
@@ -111,6 +160,6 @@
 <script src="../js/supabase.js"></script>
 <script src="../js/baglanti.js?v=2"></script>
 <script src="../js/plan.js?v=2"></script>
-<script src="panel.js?v=2"></script>
+<script src="panel.js?v=3"></script>
 </body>
 </html>

@@ -238,3 +238,22 @@
 .site-alt nav { display: grid; gap: .6rem; align-content: start; font-size: .92rem; }
 .site-alt h2 { font-size: .85rem; color: var(--metin); font-weight: 600; margin-bottom: .25rem; letter-spacing: 0; }
 .alt-not { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--cizgi); font-size: .82rem; color: var(--sonuk); display: grid; gap: .4rem; }
+
+/* ---------- Claude ile sorun (MCP) ---------- */
+.claude-izgara { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 1100px) { .claude-izgara { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
+.claude-metin { margin-bottom: 0; }
+.claude-adimlar { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: 1rem; counter-reset: adim; }
+.claude-adimlar li { counter-increment: adim; position: relative; padding-left: 2.6rem; color: var(--soluk); }
+.claude-adimlar li::before { content: counter(adim); position: absolute; left: 0; top: .05rem; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 8px; background: var(--yuzey-2); border: 1px solid var(--cizgi); color: var(--metin); font-size: .8rem; font-weight: 600; }
+.claude-adimlar strong { color: var(--metin); font-weight: 600; }
+.claude-not { font-size: .9rem !important; color: var(--sonuk) !important; }
+.sohbet { padding: 1.25rem; display: grid; gap: .75rem; margin: 0; }
+.sohbet-ust { display: flex; justify-content: space-between; align-items: center; font-weight: 600; padding-bottom: .75rem; border-bottom: 1px solid var(--cizgi); }
+.sohbet-bag { font-size: .75rem; font-weight: 600; color: var(--vurgu); background: var(--vurgu-zemin); border: 1px solid rgba(139,156,255,.3); padding: .15rem .6rem; border-radius: 999px; }
+.mesaj { padding: .75rem 1rem; border-radius: 12px; font-size: .95rem; line-height: 1.55; max-width: 88%; }
+.mesaj.kullanici { justify-self: end; background: var(--yuzey-3); }
+.mesaj.claude { justify-self: start; background: var(--yuzey-2); border: 1px solid var(--cizgi); }
+.arac { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--sonuk); padding-left: .25rem; }
+.arac i { width: 7px; height: 7px; border-radius: 2px; background: var(--vurgu); }
+.sohbet figcaption { font-size: .8rem; color: var(--sonuk); padding-top: .5rem; border-top: 1px solid var(--cizgi); }
