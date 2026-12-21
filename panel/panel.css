@@ -252,3 +252,30 @@
   .hizli-kutu:not([hidden]) { animation: hizli-ac .16s ease-out; }
   @keyframes hizli-ac { from { opacity: 0; transform: translateY(4px); } }
 }
+
+/* ---------- Açık artırma kartı ---------- */
+.artirma-karti { grid-column: 1 / -1; }
+.sayi-rozet.kapali { color: var(--soluk); background: var(--yuzey-3); border-color: var(--cizgi); }
+.artirma-ozet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.artirma-ozet div { padding: .8rem .9rem; border-radius: var(--kose-kucuk); background: var(--yuzey-2); border: 1px solid var(--cizgi); }
+.artirma-ozet p { font-size: .75rem; color: var(--soluk); }
+.artirma-ozet strong { display: block; font-size: 1.15rem; font-weight: 600; margin-top: .2rem; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.teklif-listesi { list-style: none; margin: 0; padding: 0; }
+.teklif { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: .5rem 1rem; align-items: center; padding: .7rem 0; border-top: 1px solid var(--cizgi); }
+.teklif:first-child { border-top: 0; }
+.teklif-sol { display: grid; min-width: 0; }
+.teklif-ad { font-weight: 550; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teklif-sol a { font-size: .78rem; color: var(--soluk); }
+.teklif-tutar { font-variant-numeric: tabular-nums; font-weight: 600; }
+.teklif.en-yuksek .teklif-tutar { color: var(--satista); }
+.teklif-zaman { font-size: .75rem; color: var(--sonuk); white-space: nowrap; }
+.teklif.taze { animation: teklif-yeni 1.8s ease-out; }
+@keyframes teklif-yeni { 0%, 25% { background: var(--vurgu-zemin); } }
+.kazanan-etiket { font-size: .75rem; font-weight: 600; color: var(--satista); }
+.artirma-alt { margin-top: 1rem; display: flex; justify-content: flex-end; }
+@media (max-width: 759px) {
+  .artirma-ozet { grid-template-columns: 1fr 1fr; }
+  .artirma-ozet div:first-child { grid-column: 1 / -1; }
+  .teklif { grid-template-columns: minmax(0, 1fr) auto; }
+  .teklif-zaman { grid-column: 1; }
+}

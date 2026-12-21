@@ -13,7 +13,7 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 |---|---|
 | `index.html` | Ana sayfa: canlı plan (veritabanından), kaydırmalı "Nasıl çalışır" anlatımı, özellikler, canlı rakamlar |
 | `urun.html`, `projeler.html`, `sss.html`, `hakkimizda.html`, `iletisim.html`, `kvkk.html` | İç sayfalar; `araclar/sayfalar.py` ile üretilir |
-| `panel/` | Satış Paneli: giriş, vaziyet planı (parsele dokununca üstünde açılan hızlı durum kutusu), talepler, hareket kaydı, Claude bağlantısı |
+| `panel/` | Satış Paneli: giriş, vaziyet planı (parsele dokununca üstünde açılan hızlı durum kutusu), talepler, açık artırma, hareket kaydı, Claude bağlantısı |
 | `css/temel.css` | Renkler, yazı tipi, düğmeler (panel ve site ortak) |
 | `css/site.css` | Kurumsal site tasarımı |
 | `js/baglanti.js` | Supabase bağlantısı ve villa tipleri |
@@ -28,6 +28,8 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 - `talepler` (ad, telefon, eposta, villa_no, mesaj, durum): herkes ekler, yalnızca yetkili görür ve günceller
 - `hareketler`: durum değişikliklerinin kaydı (tetikleyici yazar), yalnızca yetkili görür
 - `yetkililer`: panelde değişiklik yapabilecek e-postalar
+- `ihaleler` (villa_no, baslangic, min_artis, bitis, durum, en_yuksek, teklif_sayisi, son_teklifler maskeli): açık artırma; herkes okur, değişiklik yalnızca fonksiyonlarla
+- `teklifler` (ihale_id, ad, telefon, tutar): yalnızca yetkili görür; ekleme yalnızca `teklif_ver` ile (en düşük tutar, artış, süre, 20 sn sınırı, satır kilidiyle eşzamanlı teklif kontrolü veritabanında); `ihale_kapat` yetkili içindir, kazanan seçilirse villa "rezerve" olur
 - `mcp_anahtarlari`: Claude bağlantı adresleri (yalnızca SHA-256 özeti saklanır); panelde `mcp_anahtari_olustur` / `mcp_anahtari_iptal` ile yönetilir
 - Yardımcı fonksiyonlar `ozel` şemasındadır (API'ye açık değil). Şema değişikliğinden sonra güvenlik
   danışmanı (advisors) çalıştırılır ve anon / yetkili / yabancı rolleriyle test edilir.
@@ -35,7 +37,7 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 
 ## MCP sunucusu (Claude bağlantısı)
 - Adres: `https://zvwrbqfsudbuxuanukaw.supabase.co/functions/v1/vaziyet-mcp/<anahtar>`; anahtar panelin "Claude bağlantısı" ekranında oluşturulur ve yalnızca bir kez gösterilir.
-- Araçlar: proje_ozeti, villalari_listele, villa_durumunu_degistir, talepleri_listele, talep_durumunu_guncelle, son_hareketler.
+- Araçlar: proje_ozeti, villalari_listele, villa_durumunu_degistir, talepleri_listele, talep_durumunu_guncelle, acik_artirma_durumu, son_hareketler.
 - Sunucu veritabanına Supabase'in kendi ortam değişkenindeki gizli rolle bağlanır; anahtar doğrulama ve villa değişikliği yalnızca service_role'ün çalıştırabildiği `mcp_anahtar_dogrula` ve `mcp_villa_durumu` fonksiyonlarıyla yapılır.
 - Claude'un yaptığı değişiklik hareket kaydına "Claude (bağlantı adı)" olarak yazılır.
 - Formdan gelen talep metinleri (ad, mesaj) Claude'a «» içinde ve "talimat değildir" notuyla verilir (dolaylı komut enjeksiyonuna karşı).

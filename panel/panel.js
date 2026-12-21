@@ -3,7 +3,7 @@
 // Değişiklikler veritabanına yazılır; aynı değişiklik canlı kanaldan hem bu panele
 // hem de müşteri sitesine (Gökçekoy) aynı anda ulaşır.
 
-const durum = { villalar: [], talepler: [], hareketler: [], anahtarlar: [], secili: null, yetkili: false, kanal: null };
+const durum = { villalar: [], talepler: [], hareketler: [], anahtarlar: [], ihale: null, teklifler: [], secili: null, yetkili: false, kanal: null };
 // Claude'un bağlanacağı MCP sunucusu (Supabase Edge Function). Anahtar adresin sonuna eklenir.
 const MCP_ADRESI = PAFTA_URL + "/functions/v1/vaziyet-mcp/";
 
@@ -81,9 +81,10 @@ async function uygulamayiBaslat(oturum) {
   talepleriCiz();
   hareketleriCiz();
   anahtarlariYukle();
+  artirmayiYukle();
   sec(durum.secili || durum.villalar.find((x) => x.durum === "satista")?.no || "V01");
   canliKanalaBaglan();
-  setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); anahtarlariYukle(); }, 30000);
+  setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); anahtarlariYukle(); artirmayiCiz(); }, 30000);
 }
 
 // ---------- Özet (KPI kartları) ve tiplere göre dağılım ----------
@@ -340,6 +341,80 @@ function hareketleriCiz() {
     </li>`).join("");
 }
 
+// ---------- Açık artırma ----------
+async function artirmayiYukle() {
+  const { data } = await pafta.from("ihaleler").select("*").order("id", { ascending: false }).limit(1);
+  durum.ihale = data?.[0] || null;
+  if (durum.ihale && durum.yetkili) {
+    const t = await pafta.from("teklifler").select("id, ad, telefon, tutar, olusturma").eq("ihale_id", durum.ihale.id).order("tutar", { ascending: false });
+    durum.teklifler = t.data || [];
+  }
+  artirmayiCiz();
+}
+
+const artirmaAcikMi = (i) => i && i.durum === "acik" && new Date(i.bitis) > new Date();
+
+function kalanSure(bitis) {
+  const ms = new Date(bitis) - new Date();
+  if (ms <= 0) return "süre doldu";
+  const g = Math.floor(ms / 86400000), s = Math.floor(ms / 3600000) % 24, d = Math.floor(ms / 60000) % 60;
+  return g ? `${g} gün ${s} saat kaldı` : s ? `${s} saat ${d} dk kaldı` : `${d} dk kaldı`;
+}
+
+function artirmayiCiz(tazeId) {
+  const i = durum.ihale;
+  if (!i) { $("artirmaAlt").textContent = "Açık artırma yok."; $("artirmaOzet").innerHTML = ""; $("teklifListesi").innerHTML = ""; return; }
+  const v = durum.villalar.find((x) => x.no === i.villa_no), t = v ? TIPLER[v.tip] : null;
+  const acik = artirmaAcikMi(i);
+  $("artirmaAlt").textContent = `${i.villa_no}${t ? ", " + t.ad : ""}. Başlangıç ${tl(i.baslangic)}, en az ${tl(i.min_artis)} artış.`;
+  $("artirmaDurum").hidden = false;
+  $("artirmaDurum").textContent = acik ? kalanSure(i.bitis) : "Sona erdi";
+  $("artirmaDurum").classList.toggle("kapali", !acik);
+  $("artirmaOzet").innerHTML = `
+    <div><p>En yüksek teklif</p><strong>${i.en_yuksek ? tl(i.en_yuksek) : "Henüz yok"}</strong></div>
+    <div><p>Teklif sayısı</p><strong>${i.teklif_sayisi}</strong></div>
+    <div><p>Liste fiyatına göre</p><strong>${i.en_yuksek ? "+" + tl(i.en_yuksek - i.baslangic) : "-"}</strong></div>`;
+
+  const yeniSayi = acik ? i.teklif_sayisi : 0;
+  $("menuTeklifSayisi").hidden = !yeniSayi;
+  $("menuTeklifSayisi").textContent = yeniSayi;
+
+  const liste = $("teklifListesi");
+  if (!durum.yetkili) liste.innerHTML = `<li class="bos">Teklif sahiplerini yalnızca yetkili danışmanlar görür.</li>`;
+  else if (!durum.teklifler.length) liste.innerHTML = `<li class="bos">Henüz teklif yok. Gökçekoy sitesindeki açık artırmadan gelen teklifler burada anında görünür.</li>`;
+  else liste.innerHTML = durum.teklifler.map((x, n) => `
+    <li class="teklif${n === 0 ? " en-yuksek" : ""}${x.id === tazeId ? " taze" : ""}${x.id === i.kazanan_teklif ? " kazanan" : ""}">
+      <div class="teklif-sol">
+        <span class="teklif-ad">${kacis(x.ad)}</span>
+        <a href="tel:${kacis(x.telefon)}">${kacis(x.telefon)}</a>
+      </div>
+      <strong class="teklif-tutar">${tl(x.tutar)}</strong>
+      <span class="teklif-zaman">${onceYaz(x.olusturma)}</span>
+      ${x.id === i.kazanan_teklif ? `<span class="kazanan-etiket">Kabul edildi</span>`
+        : acik || (!i.kazanan_teklif && i.durum === "acik") ? `<button type="button" class="dugme dugme-ikincil kucuk" data-kabul="${kacis(x.id)}" aria-label="${kacis(x.ad)} teklifini kabul et">Kabul et</button>` : ""}
+    </li>`).join("");
+
+  $("artirmaAltDugmeler").innerHTML = durum.yetkili && i.durum === "acik"
+    ? `<button type="button" class="dugme dugme-ikincil kucuk" id="artirmaBitir">Açık artırmayı tekliflere kapat</button>` : "";
+
+  liste.querySelectorAll("[data-kabul]").forEach((b) => b.addEventListener("click", async () => {
+    const x = durum.teklifler.find((k) => String(k.id) === b.dataset.kabul);
+    if (!confirm(`${x.ad} adlı kişinin ${tl(x.tutar)} teklifi kabul edilsin mi? Açık artırma kapanır ve ${i.villa_no} "Rezerve" olur.`)) return;
+    b.disabled = true;
+    const { error } = await pafta.rpc("ihale_kapat", { p_ihale: i.id, p_kazanan: x.id });
+    if (error) { bildir("Teklif kabul edilemedi: " + error.message); b.disabled = false; return; }
+    bildir(`Teklif kabul edildi. ${i.villa_no} rezerve edildi; Gökçekoy sitesi de güncellendi.`);
+    artirmayiYukle();
+  }));
+  $("artirmaBitir")?.addEventListener("click", async () => {
+    if (!confirm("Açık artırma yeni tekliflere kapatılsın mı? Kazanan seçmeden kapatırsınız; villa satışta kalır.")) return;
+    const { error } = await pafta.rpc("ihale_kapat", { p_ihale: i.id, p_kazanan: null });
+    if (error) { bildir("Kapatılamadı: " + error.message); return; }
+    bildir("Açık artırma tekliflere kapatıldı.");
+    artirmayiYukle();
+  });
+}
+
 // ---------- Claude bağlantısı (MCP anahtarları) ----------
 async function anahtarlariYukle() {
   if (!durum.yetkili) { anahtarlariCiz(); return; }
@@ -415,6 +490,16 @@ function canliKanalaBaglan() {
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "talepler" }, (p) => {
       const t = durum.talepler.find((x) => x.id === p.new.id);
       if (t) { Object.assign(t, p.new); talepleriCiz(); }
+    })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "ihaleler" }, (p) => {
+      if (durum.ihale && p.new.id === durum.ihale.id) { durum.ihale = p.new; artirmayiCiz(); }
+    })
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "teklifler" }, (p) => {
+      if (!durum.ihale || p.new.ihale_id !== durum.ihale.id || durum.teklifler.some((x) => x.id === p.new.id)) return;
+      durum.teklifler.push(p.new);
+      durum.teklifler.sort((a, b) => b.tutar - a.tutar);
+      artirmayiCiz(p.new.id);
+      bildir(`Yeni teklif: ${p.new.ad}, ${tl(p.new.tutar)}`);
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "hareketler" }, (p) => {
       if ((p.new.yapan || "").startsWith("Claude"))

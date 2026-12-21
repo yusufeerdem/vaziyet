@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0B0E13">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/temel.css?v=2">
-<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="panel.css?v=6">
 </head>
 <body class="panel">
 
@@ -48,6 +48,7 @@
       <a href="#haritaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l4-2 4 2 4-2v10l-4 2-4-2-4 2z"/><path d="M6 2v10M10 4v10"/></svg>Vaziyet planı</a>
       <a href="#talepBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-4 3z"/></svg>Talepler<span class="menu-sayi" id="menuTalepSayisi" hidden></span></a>
       <a href="#hareketBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>Hareketler</a>
+      <a href="#artirmaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13h7M5 10l5-5M8 3l5 5M4 9l3 3M9 4l3 3"/></svg>Açık artırma<span class="menu-sayi" id="menuTeklifSayisi" hidden></span></a>
       <a href="#claudeBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 4.5 2M10 3.5 11.5 2M3 8h10M5 8V6a3 3 0 0 1 6 0v2M4 8v3a4 4 0 0 0 8 0V8"/></svg>Claude bağlantısı</a>
     </nav>
     <div class="yan-alt">
@@ -102,6 +103,20 @@
       <section class="kart hareketler" aria-labelledby="hareketBaslik">
         <div class="kart-ust"><h2 id="hareketBaslik">Son hareketler</h2></div>
         <ol class="hareket-listesi" id="hareketListesi"></ol>
+      </section>
+
+      <!-- Açık artırma: tekliflerin tamamı (ad, telefon) yalnızca yetkiliye görünür -->
+      <section class="kart artirma-karti" aria-labelledby="artirmaBaslik">
+        <div class="kart-ust">
+          <div>
+            <h2 id="artirmaBaslik">Açık artırma</h2>
+            <p class="ipucu" id="artirmaAlt">Yükleniyor</p>
+          </div>
+          <p class="sayi-rozet" id="artirmaDurum" hidden></p>
+        </div>
+        <div class="artirma-ozet" id="artirmaOzet"></div>
+        <ol class="teklif-listesi" id="teklifListesi"></ol>
+        <div class="artirma-alt" id="artirmaAltDugmeler"></div>
       </section>
 
       <!-- Claude bağlantısı: MCP sunucusu için kişisel bağlantı adresleri -->
@@ -160,6 +175,6 @@
 <script src="../js/supabase.js"></script>
 <script src="../js/baglanti.js?v=2"></script>
 <script src="../js/plan.js?v=2"></script>
-<script src="panel.js?v=5"></script>
+<script src="panel.js?v=6"></script>
 </body>
 </html>
