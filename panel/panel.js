@@ -228,8 +228,8 @@ function talepleriCiz(tazeId) {
       ${t.mesaj ? `<p class="talep-mesaj">${kacis(t.mesaj)}</p>` : ""}
       <div class="talep-alt">
         <span class="villa-etiket">${t.villa_no ? "Villa " + kacis(t.villa_no) : "Villa seçmedi"}</span>
-        <label for="td${t.id}" class="gizli">Talep durumu</label>
-        <select id="td${t.id}" data-id="${t.id}">
+        <label for="td${kacis(t.id)}" class="gizli">Talep durumu</label>
+        <select id="td${kacis(t.id)}" data-id="${kacis(t.id)}">
           <option value="yeni" ${t.durum === "yeni" ? "selected" : ""}>Yeni</option>
           <option value="arandi" ${t.durum === "arandi" ? "selected" : ""}>Arandı</option>
           <option value="kapandi" ${t.durum === "kapandi" ? "selected" : ""}>Kapandı</option>
@@ -282,7 +282,7 @@ function anahtarlariCiz() {
         <p class="anahtar-bilgi"><code>${kacis(a.onek)}…</code>
           ${a.iptal ? "Kapatıldı" : a.son_kullanim ? `Claude son kullanım: ${onceYaz(a.son_kullanim)}` : "Henüz kullanılmadı"}</p>
       </div>
-      ${a.iptal ? "" : `<button type="button" class="dugme dugme-ikincil kucuk" data-id="${a.id}" aria-label="${kacis(a.ad)} bağlantısını kapat">Kapat</button>`}
+      ${a.iptal ? "" : `<button type="button" class="dugme dugme-ikincil kucuk" data-id="${kacis(a.id)}" aria-label="${kacis(a.ad)} bağlantısını kapat">Kapat</button>`}
     </li>`).join("");
   liste.querySelectorAll("button[data-id]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;

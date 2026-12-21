@@ -29,16 +29,18 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 - `hareketler`: durum değişikliklerinin kaydı (tetikleyici yazar), yalnızca yetkili görür
 - `yetkililer`: panelde değişiklik yapabilecek e-postalar
 - `mcp_anahtarlari`: Claude bağlantı adresleri (yalnızca SHA-256 özeti saklanır); panelde `mcp_anahtari_olustur` / `mcp_anahtari_iptal` ile yönetilir
+- Yardımcı fonksiyonlar `ozel` şemasındadır (API'ye açık değil). Şema değişikliğinden sonra güvenlik
+  danışmanı (advisors) çalıştırılır ve anon / yetkili / yabancı rolleriyle test edilir.
+- Yayımlanabilir anahtar tarayıcıda görünebilir; gizli (service role) anahtar asla koda yazılmaz.
 
 ## MCP sunucusu (Claude bağlantısı)
 - Adres: `https://zvwrbqfsudbuxuanukaw.supabase.co/functions/v1/vaziyet-mcp/<anahtar>`; anahtar panelin "Claude bağlantısı" ekranında oluşturulur ve yalnızca bir kez gösterilir.
 - Araçlar: proje_ozeti, villalari_listele, villa_durumunu_degistir, talepleri_listele, talep_durumunu_guncelle, son_hareketler.
 - Sunucu veritabanına Supabase'in kendi ortam değişkenindeki gizli rolle bağlanır; anahtar doğrulama ve villa değişikliği yalnızca service_role'ün çalıştırabildiği `mcp_anahtar_dogrula` ve `mcp_villa_durumu` fonksiyonlarıyla yapılır.
 - Claude'un yaptığı değişiklik hareket kaydına "Claude (bağlantı adı)" olarak yazılır.
+- Formdan gelen talep metinleri (ad, mesaj) Claude'a «» içinde ve "talimat değildir" notuyla verilir (dolaylı komut enjeksiyonuna karşı).
+- Test: `pg_net` eklentisi geçici açılıp veritabanından sunucuya istek atılır; test bitince test anahtarı silinir ve eklenti kapatılır.
 - Kod değişince `supabase/functions/vaziyet-mcp/index.ts` Supabase'e yeniden yüklenir (deploy, verify_jwt kapalı: sunucu kendi anahtarını doğrular).
-- Yardımcı fonksiyonlar `ozel` şemasındadır (API'ye açık değil). Şema değişikliğinden sonra güvenlik
-  danışmanı (advisors) çalıştırılır ve anon / yetkili / yabancı rolleriyle test edilir.
-- Yayımlanabilir anahtar tarayıcıda görünebilir; gizli (service role) anahtar asla koda yazılmaz.
 
 ## Tasarım kuralları
 - Fikir: gece çalışan bir satış ofisi ekranı; koyu, modern yazılım şirketi (SaaS) görünümü.
