@@ -4,8 +4,10 @@ Depo ve marka adı: **vaziyet** (site: yusufeerdem.github.io/vaziyet/). İlk ad�
 
 ## Proje hakkında
 Hayali bir PropTech şirketinin kurumsal sitesi ve çalışan ürünü (Satış Paneli).
-Ürünün ilk müşterisi Gökçekoy Villaları sitesidir (ayrı depo: Gokcekoy-Villa-Web-Sitesi).
-Panel, kurumsal site ve Gökçekoy aynı Supabase veritabanına bağlıdır; değişiklikler canlı yansır.
+İki proje yönetilir: **gokcekoy** (Gökçekoy Villaları, 24 villa, depo Gokcekoy-Villa-Web-Sitesi) ve
+**yesilsirt** (Yeşilsırt Konutları, 6 blok, 312 konut, depo yesilsirt).
+Panel, kurumsal site ve iki müşteri sitesi aynı Supabase veritabanına bağlıdır. Gökçekoy sitesi değişikliği anında,
+Yeşilsırt sitesi en geç bir dakikada gösterir.
 Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Portföy çalışmasıdır.
 
 ## Dosyalar
@@ -16,16 +18,24 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 | `panel/` | Satış Paneli: giriş, vaziyet planı (parsele dokununca üstünde açılan hızlı durum kutusu), talepler, açık artırma, hareket kaydı, Claude bağlantısı |
 | `css/temel.css` | Renkler, yazı tipi, düğmeler (panel ve site ortak) |
 | `css/site.css` | Kurumsal site tasarımı |
-| `js/baglanti.js` | Supabase bağlantısı ve villa tipleri |
+| `panel/bloklar.js` | Bloklu projeler: blok kartları, kat kat kesit, süzgeç, şantiye ekranı |
+| `js/baglanti.js` | Supabase bağlantısı ve durum adları (tipler ve fiyatlar veritabanından gelir) |
 | `js/ortak.js` | Üst menü ve alt bilgi (tek yerden) |
 | `js/plan.js` | Gökçekoy vaziyet planı SVG çizimi (panel ve site ortak) |
 | `js/site.js` | Canlı plan, canlı rakamlar, kaydırmalı anlatım |
 | `js/supabase.js` | Supabase istemci kütüphanesi (npm'den sabit kopya) |
+| `supabase/migrations/` | Çoklu proje şema değişikliği |
 | `supabase/functions/vaziyet-mcp/` | Vaziyet MCP sunucusu (Supabase Edge Function): Claude'un satış verisini okuması ve villa durumunu değiştirmesi |
 
 ## Veritabanı (Supabase projesi: satis-paneli, Frankfurt)
-- `villalar` (no, tip, durum, guncelleme): herkes okur, yalnızca yetkili danışman günceller
-- `talepler` (ad, telefon, eposta, villa_no, mesaj, durum): herkes ekler, yalnızca yetkili görür ve günceller
+- `projeler`, `tipler`: proje bilgisi, daire ve villa tipleri, fiyatlar; herkes okur
+- `villalar` (proje, no, tip, durum, blok, kat, guncelleme): bütün konutlar (villa ve daire); anahtar proje + no. Herkes okur, yetkili yalnızca `durum` sütununu günceller. Numara: Gökçekoy `V06`, Yeşilsırt `A-101` (blok, kat, sıra; zemin 0)
+- `bloklar` (ilerleme, durum, plan_bitis, yeni_bitis, yapilan, siradaki, neden, onlem): şantiye durumu; herkes okur, yetkili günceller. Geciken blokta yeni_bitis zorunludur
+- `satis_ozeti`: proje, tip ve duruma göre adet (görünüm; Yeşilsırt sitesi bunu okur)
+- `talepler` (proje, ad, telefon, eposta, villa_no, tip, mesaj, izin, haber, durum): Gökçekoy sitesi doğrudan ekler (proje sütununu yazamaz, varsayılan gokcekoy); öteki siteler `talep_gonder` ile ekler (izin zorunlu, aynı telefondan dakikada bir, projede 10 dakikada 30). Yalnızca yetkili görür
+- **`proje` sütununun varsayılanı `gokcekoy`**: Gökçekoy sitesinin istekleri buna dayanır, kaldırılmaz
+- `yetkililer.projeler` ve `mcp_anahtarlari.projeler`: boşsa bütün projeler; `ozel.yetkili_mi(proje)` denetler
+- `yedek` şeması: 22 Aralık 2026 geçişinden önceki verinin kopyası (API'ye kapalı)
 - `hareketler`: durum değişikliklerinin kaydı (tetikleyici yazar), yalnızca yetkili görür
 - `yetkililer`: panelde değişiklik yapabilecek e-postalar
 - `ihaleler` (villa_no, baslangic, min_artis, bitis, durum, en_yuksek, teklif_sayisi, son_teklifler maskeli): açık artırma; herkes okur, değişiklik yalnızca fonksiyonlarla
@@ -37,7 +47,7 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 
 ## MCP sunucusu (Claude bağlantısı)
 - Adres: `https://zvwrbqfsudbuxuanukaw.supabase.co/functions/v1/vaziyet-mcp/<anahtar>`; anahtar panelin "Claude bağlantısı" ekranında oluşturulur ve yalnızca bir kez gösterilir.
-- Araçlar: proje_ozeti, villalari_listele, villa_durumunu_degistir, talepleri_listele, talep_durumunu_guncelle, acik_artirma_durumu, son_hareketler.
+- Araçlar: proje_ozeti, villalari_listele, villa_durumunu_degistir, talepleri_listele, talep_durumunu_guncelle, acik_artirma_durumu, santiye_durumu, son_hareketler. İsteğe bağlı `proje` alırlar; proje konut numarasından da anlaşılır. Numara ile proje uyuşmazsa değişiklik yapılmaz.
 - Sunucu veritabanına Supabase'in kendi ortam değişkenindeki gizli rolle bağlanır; anahtar doğrulama ve villa değişikliği yalnızca service_role'ün çalıştırabildiği `mcp_anahtar_dogrula` ve `mcp_villa_durumu` fonksiyonlarıyla yapılır.
 - Claude'un yaptığı değişiklik hareket kaydına "Claude (bağlantı adı)" olarak yazılır.
 - Formdan gelen talep metinleri (ad, mesaj) Claude'a «» içinde ve "talimat değildir" notuyla verilir (dolaylı komut enjeksiyonuna karşı).

@@ -41,15 +41,26 @@ function rozetYaz(durum, metin) {
   document.querySelectorAll(".canli-rozet").forEach((r) => { r.dataset.durum = durum; r.querySelector("span").textContent = metin; });
 }
 
+// Projeler sayfasındaki Yeşilsırt sayıları (veritabanındaki satis_ozeti görünümünden)
+async function yesilsirtOzeti() {
+  const yerler = document.querySelectorAll("[data-yesilsirt]");
+  if (!yerler.length) return;
+  const { data, error } = await pafta.from("satis_ozeti").select("durum,adet").eq("proje", "yesilsirt");
+  if (error || !data?.length) return;
+  yerler.forEach((e) => { e.textContent = data.filter((x) => e.dataset.yesilsirt === "toplam" || x.durum === e.dataset.yesilsirt).reduce((t, x) => t + x.adet, 0); });
+}
+
 async function canliBagla() {
   canliCiz();
   if (!window.supabase || typeof pafta === "undefined") { rozetYaz("kopuk", "Örnek veri"); return; }
-  const { data, error } = await pafta.from("villalar").select("no,tip,durum").order("no");
+  const { data, error } = await pafta.from("villalar").select("no,tip,durum").eq("proje", "gokcekoy").order("no");
   if (error || !data) { rozetYaz("kopuk", "Örnek veri"); return; }
   data.forEach((k) => { const v = canliListe.find((x) => x.no === k.no); if (v) v.durum = k.durum; });
   canliCiz();
+  yesilsirtOzeti();
   pafta.channel("vaziyet-site")
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "villalar" }, (p) => {
+      if (p.new.proje !== "gokcekoy") { yesilsirtOzeti(); return; }
       const v = canliListe.find((x) => x.no === p.new.no);
       if (v && v.durum !== p.new.durum) { v.durum = p.new.durum; canliCiz(v.no); }
     })

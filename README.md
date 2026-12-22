@@ -4,7 +4,7 @@
 
 **Canlı site:** https://yusufeerdem.github.io/vaziyet/
 **Satış paneli:** https://yusufeerdem.github.io/vaziyet/panel/
-**Müşteri projesi:** https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/
+**Müşteri projeleri:** https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/ ve https://yusufeerdem.github.io/yesilsirt/
 
 ![Ana sayfa](docs/ana-sayfa.jpg)
 
@@ -15,6 +15,9 @@ Danışman panelde bir villayı **Satıldı** yaptığında:
 3. Vaziyet'in kurumsal sitesindeki canlı plan da aynı anda değişir.
 
 Siteden gönderilen görüşme talebi de panelde anında belirir.
+
+Panel iki projeyi yönetir. **Yeşilsırt Konutları**'nda (6 blok, 312 konut) her blok kat kat açılır; satış
+rakamları, şantiye durumu ve bilgi formu projenin sitesine bağlıdır ve site en geç bir dakikada güncellenir.
 
 ![Satış paneli](docs/panel.jpg)
 
@@ -70,4 +73,4 @@ Tamamı **Claude** ile yapıldı:
 | `araclar/sayfalar.py` | İç sayfaları üreten betik |
 
 ---
-Vaziyet hayali bir şirkettir, Gökçekoy Villaları hayali bir projedir. Bilgiler gerçek değildir.
+Vaziyet hayali bir şirkettir, Gökçekoy Villaları ve Yeşilsırt Konutları hayali projelerdir. Bilgiler gerçek değildir.

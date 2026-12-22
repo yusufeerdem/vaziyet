@@ -51,7 +51,7 @@ function altBilgiyiOlustur() {
         <a href="sss.html">Sık sorulanlar</a><a href="kvkk.html">KVKK aydınlatma metni</a><a href="kvkk.html#cerezler">Çerez politikası</a></nav>
     </div>
     <div class="kap alt-not">
-      <p>Vaziyet hayali bir şirkettir; Gökçekoy Villaları hayali bir projedir. Bu site bir portföy çalışmasıdır.
+      <p>Vaziyet hayali bir şirkettir; Gökçekoy Villaları ve Yeşilsırt Konutları hayali projelerdir. Bu site bir portföy çalışmasıdır.
       Görseller yapay zekâ ile üretilmiştir, fiyat ve bilgiler gerçek değildir.</p>
       <p>Claude ile tasarlanıp kodlandı.</p>
     </div>`;

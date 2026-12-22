@@ -1,6 +1,6 @@
 # Vaziyet kurumsal sitesinin iç sayfalarını üretir (ortak baş ve son kısım tek yerde).
 # Çalıştırma: python3 araclar/sayfalar.py   (proje klasöründe)
-SURUM = "2"
+SURUM = "3"
 
 def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
     html = f"""<!DOCTYPE html>
@@ -29,6 +29,7 @@ def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
     open(dosya, "w").write(html)
 
 GOKCEKOY = "https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/"
+YESILSIRT = "https://yusufeerdem.github.io/yesilsirt/"
 
 # ---------- Satış Paneli (ürün) ----------
 sayfa("urun.html", "Satış Paneli", "Vaziyet Satış Paneli: vaziyet planı üzerinden satış yönetimi, canlı müşteri sitesi, görüşme talepleri ve hareket kaydı.", f"""
@@ -78,10 +79,10 @@ sayfa("urun.html", "Satış Paneli", "Vaziyet Satış Paneli: vaziyet planı üz
 """)
 
 # ---------- Projeler ----------
-sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan proje: Gökçekoy Villaları (hayali).", f"""
+sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan projeler: Gökçekoy Villaları ve Yeşilsırt Konutları (hayali).", f"""
 <section class="sayfa-basi"><div class="kap">
   <h1>Projeler</h1>
-  <p>Vaziyet'in canlı çalıştığı proje. Hepsi hayalidir; panel ve site gerçekten birbirine bağlıdır.</p>
+  <p>Vaziyet'in canlı çalıştığı iki proje. Hepsi hayalidir; panel ve siteler gerçekten birbirine bağlıdır.</p>
 </div></section>
 <section class="bolum"><div class="kap vaka">
   <a href="{GOKCEKOY}"><img src="img/gokcekoy.jpg" alt="Gökçekoy Villaları sitesinin sinematik girişi: koyun kuşbakışı görüntüsü ve slogan" loading="lazy"></a>
@@ -100,7 +101,24 @@ sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan proje: G�
       <a class="dugme dugme-ikincil" href="{GOKCEKOY}villalar.html#satis-durumu">Canlı satış planı</a></div>
   </div>
 </div></section>
-""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=3"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=2"></script>\n')
+<section class="bolum"><div class="kap vaka">
+  <a href="{YESILSIRT}"><img src="img/yesilsirt.jpg" alt="Yeşilsırt Konutları: akşam ışığında yamaca sıralanmış altı blok, arkada orman" loading="lazy"></a>
+  <div>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Yeşilsırt Konutları</h2>
+    <p class="kucuk-not" style="margin:.5rem 0 1.5rem">Orman kenarı, 6 blok, 312 konut, 4 daire tipi</p>
+    <div class="metin">
+      <p>Yamaçta altı bloktan oluşan bir konut projesi. Tanıtım sitesinde oda oda daire görselleri, kat planları ve blok blok şantiye durumu bulunuyor.</p>
+      <p>Satış rakamları, şantiye durumu ve bilgi formu Vaziyet Satış Paneli'ne bağlı. Panelde yapılan değişiklik sitede en geç bir dakika içinde görünüyor.</p>
+    </div>
+    <dl class="rakamlar" style="margin:2rem 0;grid-template-columns:repeat(2,1fr)">
+      <div><dt>konut</dt><dd data-yesilsirt="toplam">312</dd></div>
+      <div><dt>satıldı</dt><dd data-yesilsirt="satildi">–</dd></div>
+    </dl>
+    <div class="eylemler"><a class="dugme dugme-vurgu" href="{YESILSIRT}">Siteyi açın</a>
+      <a class="dugme dugme-ikincil" href="{YESILSIRT}santiye-durumu.html">Şantiye durumu</a></div>
+  </div>
+</div></section>
+""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=3"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=4"></script>\n')
 
 # ---------- Sık sorulanlar ----------
 SSS = [
@@ -162,7 +180,7 @@ sayfa("hakkimizda.html", "Hakkımızda", "Vaziyet hakkında: konut projeleri iç
   <h2>Nasıl çalışıyoruz?</h2>
   <div class="metin">
     <p>Gayrimenkul ve yazılımın kesiştiği alanda, yani PropTech'te çalışıyoruz. Önce satış ofisinin gerçek işini izliyor, sonra en küçük çalışan çözümü kuruyor ve bir proje üzerinde deniyoruz.</p>
-    <p>İlk sürüm Gökçekoy Villaları üzerinde çalışıyor. Sonraki adımlar: birden çok projeyi tek panelden yönetmek, ödeme planı takibi ve yapay zekâ destekli talep özetleri.</p>
+    <p>Panel bugün iki projeyi, Gökçekoy Villaları'nı ve Yeşilsırt Konutları'nı birlikte yönetiyor. Sonraki adımlar: ödeme planı takibi ve yapay zekâ destekli talep özetleri.</p>
   </div>
 </div></section>
 <section class="bolum"><div class="kap iki-sutun">
@@ -218,7 +236,7 @@ sayfa("kvkk.html", "KVKK ve çerezler", "Vaziyet örnek KVKK aydınlatma metni v
 <section class="bolum"><div class="kap yasal">
   <p class="ornek-uyari">Bu metin örnek olarak hazırlanmıştır ve hukuki geçerliliği yoktur. Vaziyet hayali bir şirkettir.</p>
   <h2 id="kvkk">Kişisel verilerin işlenmesi</h2>
-  <p>Gökçekoy Villaları sitesindeki görüşme formu aracılığıyla ad, telefon, e-posta ve ilgilenilen villa bilgileri toplanır. Bu bilgiler yalnızca satış danışmanının sizinle iletişime geçmesi amacıyla işlenir ve yalnızca yetkili danışmanlar tarafından görüntülenebilir.</p>
+  <p>Gökçekoy Villaları ve Yeşilsırt Konutları sitelerindeki formlar aracılığıyla ad, telefon, e-posta, mesaj ve ilgilenilen konut bilgileri toplanır. Bu bilgiler yalnızca satış danışmanının sizinle iletişime geçmesi amacıyla işlenir ve yalnızca yetkili danışmanlar tarafından görüntülenebilir.</p>
   <p>Vaziyet kurumsal sitesindeki iletişim formu herhangi bir veri kaydetmez.</p>
   <h2>Haklarınız</h2>
   <ul>
