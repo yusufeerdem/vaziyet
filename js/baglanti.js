@@ -6,12 +6,7 @@ const PAFTA_ANAHTAR = "sb_publishable_HvP9NF3n00T6vblri2Sh2Q_g5-Tr9JS";
 
 const pafta = supabase.createClient(PAFTA_URL, PAFTA_ANAHTAR);
 
-// Villa tipleri (Gökçekoy projesi). Değerler gokcekoy-marka skill'indeki tabloyla aynıdır.
-const TIPLER = {
-  gokce:  { ad: "Gökçe",  oda: "3+1", kapali: 220, arsa: 450, fiyat: 32500000 },
-  lodos:  { ad: "Lodos",  oda: "4+1", kapali: 300, arsa: 600, fiyat: 44000000 },
-  poyraz: { ad: "Poyraz", oda: "5+1", kapali: 420, arsa: 900, fiyat: 68000000 },
-};
+// Projeler, tipler ve fiyatlar veritabanındaki projeler ve tipler tablolarından gelir.
 const DURUMLAR = { satista: "Satışta", rezerve: "Rezerve", satildi: "Satıldı" };
 
 // Yardımcılar

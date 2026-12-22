@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satış paneli · Vaziyet</title>
-<meta name="description" content="Vaziyet satış paneli: konut projelerinde villa satış durumunu ve görüşme taleplerini tek ekrandan, canlı yönetin. Hayali bir projedir.">
+<meta name="description" content="Vaziyet satış paneli: konut projelerinde satış durumunu ve görüşme taleplerini tek ekrandan, canlı yönetin. Hayali bir projedir.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0E13">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/temel.css?v=2">
-<link rel="stylesheet" href="panel.css?v=6">
+<link rel="stylesheet" href="panel.css?v=7">
 </head>
 <body class="panel">
 
@@ -19,7 +19,7 @@
     <a class="logo" href="../"><img src="../img/logo.svg" alt="">Vaziyet</a>
     <div>
       <h1 id="girisBaslik">Satış paneline giriş</h1>
-      <p class="giris-aciklama">Villa durumlarını ve görüşme taleplerini tek ekrandan yönetin.</p>
+      <p class="giris-aciklama">Satış durumlarını ve görüşme taleplerini tek ekrandan yönetin.</p>
     </div>
     <form id="girisFormu" novalidate>
       <label class="alan">E-posta
@@ -31,7 +31,7 @@
       <p class="hata" id="girisHata" role="alert" hidden></p>
       <button type="submit" class="dugme dugme-vurgu">Giriş yap</button>
     </form>
-    <p class="giris-not">Vaziyet ve Gökçekoy Villaları hayali projelerdir; panel portföy çalışması olarak hazırlanmıştır.</p>
+    <p class="giris-not">Vaziyet, Gökçekoy Villaları ve Yeşilsırt Konutları hayalidir; panel portföy çalışması olarak hazırlanmıştır.</p>
   </div>
 </section>
 
@@ -40,19 +40,24 @@
   <aside class="yan" aria-label="Panel menüsü">
     <a class="logo" href="../"><img src="../img/logo.svg" alt="">Vaziyet</a>
     <div class="proje-secici">
-      <span class="proje-simge" aria-hidden="true">G</span>
-      <span><strong>Gökçekoy Villaları</strong><small>24 parsel, Ege</small></span>
+      <span class="proje-simge" id="projeSimge" aria-hidden="true"></span>
+      <span class="proje-yazi" aria-hidden="true"><strong id="projeAdi"></strong><small id="projeBilgi"></small></span>
+      <span class="menu-sayi" id="digerTalep" hidden></span>
+      <svg class="proje-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3"/></svg>
+      <label class="gizli" for="projeSecimi">Proje</label>
+      <select id="projeSecimi"></select>
     </div>
     <nav class="yan-menu" aria-label="Bölümler">
       <a href="#ozetBaslik" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Genel bakış</a>
-      <a href="#haritaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l4-2 4 2 4-2v10l-4 2-4-2-4 2z"/><path d="M6 2v10M10 4v10"/></svg>Vaziyet planı</a>
+      <a href="#haritaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l4-2 4 2 4-2v10l-4 2-4-2-4 2z"/><path d="M6 2v10M10 4v10"/></svg><span id="menuHarita">Vaziyet planı</span></a>
+      <a href="#santiyeBaslik" id="menuSantiye" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 14V6l4-3 4 3v8M7 14v-4h2v4"/></svg>Şantiye</a>
       <a href="#talepBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-4 3z"/></svg>Talepler<span class="menu-sayi" id="menuTalepSayisi" hidden></span></a>
       <a href="#hareketBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>Hareketler</a>
-      <a href="#artirmaBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13h7M5 10l5-5M8 3l5 5M4 9l3 3M9 4l3 3"/></svg>Açık artırma<span class="menu-sayi" id="menuTeklifSayisi" hidden></span></a>
+      <a href="#artirmaBaslik" id="menuArtirma"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13h7M5 10l5-5M8 3l5 5M4 9l3 3M9 4l3 3"/></svg>Açık artırma<span class="menu-sayi" id="menuTeklifSayisi" hidden></span></a>
       <a href="#claudeBaslik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 4.5 2M10 3.5 11.5 2M3 8h10M5 8V6a3 3 0 0 1 6 0v2M4 8v3a4 4 0 0 0 8 0V8"/></svg>Claude bağlantısı</a>
     </nav>
     <div class="yan-alt">
-      <a class="yan-bag" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html#satis-durumu" target="_blank" rel="noopener">Müşteri sitesini aç<span aria-hidden="true">↗</span></a>
+      <a class="yan-bag" id="siteBag" href="#" target="_blank" rel="noopener">Müşteri sitesini aç<span aria-hidden="true">↗</span></a>
       <div class="kullanici-kutu">
         <span class="avatar" id="avatar" aria-hidden="true"></span>
         <span class="kullanici" id="kullanici"></span>
@@ -71,7 +76,7 @@
     </header>
 
     <p class="yetki-uyari" id="yetkiUyari" role="alert" hidden>
-      Bu hesap panelde yetkili değil. Villa durumlarını görebilirsiniz ama değiştiremezsiniz.
+      Bu hesap panelde yetkili değil. Satış durumlarını görebilirsiniz ama değiştiremezsiniz.
     </p>
 
     <section class="kpi-satiri" aria-label="Satış özeti" id="ozet"></section>
@@ -79,9 +84,16 @@
     <div class="izgara">
       <section class="kart harita-karti" aria-labelledby="haritaBaslik">
         <div class="kart-ust">
-          <div><h2 id="haritaBaslik">Vaziyet planı</h2><p class="ipucu">Durumunu değiştirmek için bir parsel seçin</p></div>
+          <div><h2 id="haritaBaslik">Vaziyet planı</h2><p class="ipucu" id="haritaIpucu"></p></div>
           <ul class="lejant" id="lejant"></ul>
         </div>
+        <form class="suzgec" id="suzgec" aria-label="Daireleri süzün" hidden>
+          <label class="gizli" for="suzgecTip">Daire tipi</label><select id="suzgecTip" name="tip"></select>
+          <label class="gizli" for="suzgecDurum">Satış durumu</label>
+          <select id="suzgecDurum" name="durum"><option value="">Bütün durumlar</option><option value="satista">Satışta</option><option value="rezerve">Rezerve</option><option value="satildi">Satıldı</option></select>
+          <label class="gizli" for="suzgecNo">Daire numarası</label><input id="suzgecNo" name="no" type="search" placeholder="Daire no, ör. A-101" autocomplete="off">
+        </form>
+        <div class="blok-kartlari" id="blokKartlari" hidden></div>
         <div class="harita" id="harita"></div>
       </section>
 
@@ -105,8 +117,32 @@
         <ol class="hareket-listesi" id="hareketListesi"></ol>
       </section>
 
+      <!-- Şantiye: blok blok ilerleme; müşteri sitesi aynı bilgiyi gösterir -->
+      <section class="kart santiye-karti" id="santiyeKarti" aria-labelledby="santiyeBaslik" hidden>
+        <div class="kart-ust">
+          <div><h2 id="santiyeBaslik">Şantiye durumu</h2><p class="ipucu">Burada yazdıklarınız müşteri sitesinde yayımlanır</p></div>
+          <p class="sayi-rozet" id="santiyeToplam"></p>
+        </div>
+        <div class="santiye-izgara">
+          <div class="santiye-listesi" id="santiyeListesi"></div>
+          <form class="santiye-formu" id="santiyeFormu" novalidate>
+            <div class="santiye-form-ust"><h3 id="santiyeFormBaslik"></h3><p class="guncelleme" id="santiyeGuncelleme"></p></div>
+            <label class="alan">İlerleme (%)<input name="ilerleme" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+            <label class="alan">Durum<select name="durum"><option value="planda">Planda</option><option value="riskli">Riskli</option><option value="gecikmis">Gecikmiş</option></select></label>
+            <label class="alan">İlk plana göre bitiş<select name="plan_bitis"></select></label>
+            <label class="alan" data-neden>Yeni tahmini bitiş<select name="yeni_bitis"></select></label>
+            <label class="alan genis">Yapılanlar<textarea name="yapilan" rows="3" maxlength="600"></textarea></label>
+            <label class="alan genis">Sıradaki iş<input name="siradaki" maxlength="300"></label>
+            <label class="alan genis" data-neden>Neden<textarea name="neden" rows="3" maxlength="600"></textarea></label>
+            <label class="alan genis" data-neden>Ne yapıyoruz<textarea name="onlem" rows="2" maxlength="600"></textarea></label>
+            <p class="hata genis" id="santiyeHata" role="alert" hidden></p>
+            <button type="submit" class="dugme dugme-vurgu">Bloğu kaydet</button>
+          </form>
+        </div>
+      </section>
+
       <!-- Açık artırma: tekliflerin tamamı (ad, telefon) yalnızca yetkiliye görünür -->
-      <section class="kart artirma-karti" aria-labelledby="artirmaBaslik">
+      <section class="kart artirma-karti" id="artirmaKarti" aria-labelledby="artirmaBaslik">
         <div class="kart-ust">
           <div>
             <h2 id="artirmaBaslik">Açık artırma</h2>
@@ -124,7 +160,7 @@
         <div class="kart-ust">
           <div>
             <h2 id="claudeBaslik">Claude bağlantısı</h2>
-            <p class="ipucu">Bu satış ofisini Claude'a bağlayın. Claude sorularınızı canlı veriyle cevaplar, istediğinizde villa durumunu sizin yerinize değiştirir.</p>
+            <p class="ipucu">Bu satış ofisini Claude'a bağlayın. Claude sorularınızı canlı veriyle cevaplar, istediğinizde konut durumunu sizin yerinize değiştirir.</p>
           </div>
           <p class="mcp-rozet">MCP sunucusu</p>
         </div>
@@ -139,6 +175,7 @@
               <label class="alan">Bağlantının adı
                 <input name="ad" maxlength="60" placeholder="Örneğin: Satış müdürünün telefonu" autocomplete="off">
               </label>
+              <label class="alan">Görebileceği proje<select name="proje" id="anahtarProjesi"></select></label>
               <button type="submit" class="dugme dugme-vurgu">Bağlantı adresi oluştur</button>
             </form>
             <div class="yeni-adres" id="yeniAdres" hidden>
@@ -151,17 +188,11 @@
           </div>
           <div class="claude-ornek">
             <h3 class="claude-alt-baslik">Claude'a şunları sorabilirsiniz</h3>
-            <ul class="ornek-sorular">
-              <li>Satışta kaç Poyraz kaldı, hangileri?</li>
-              <li>Bu hafta gelen talepleri özetle, her birine bir dönüş mesajı taslağı yaz.</li>
-              <li>V06'yı rezerve et.</li>
-              <li>Satılan villaların toplam değeri ne, en çok hangi tip satılıyor?</li>
-              <li>Bugün villa durumlarında neler değişti?</li>
-            </ul>
+            <ul class="ornek-sorular" id="ornekSorular"></ul>
             <h3 class="claude-alt-baslik">Claude'un yapabildikleri</h3>
             <ul class="arac-listesi">
-              <li><span>Okur</span>Satış özeti, villa listesi, görüşme talepleri, hareket kaydı</li>
-              <li><span>Değiştirir</span>Villa durumu, talep durumu; her değişiklik hareket kaydına "Claude" olarak yazılır</li>
+              <li><span>Okur</span>Satış özeti, konut listesi, şantiye durumu, görüşme talepleri, hareket kaydı</li>
+              <li><span>Değiştirir</span>Konut durumu, talep durumu; her değişiklik hareket kaydına "Claude" olarak yazılır</li>
             </ul>
           </div>
         </div>
@@ -173,8 +204,9 @@
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
 
 <script src="../js/supabase.js"></script>
-<script src="../js/baglanti.js?v=2"></script>
+<script src="../js/baglanti.js?v=3"></script>
 <script src="../js/plan.js?v=2"></script>
-<script src="panel.js?v=6"></script>
+<script src="bloklar.js?v=1"></script>
+<script src="panel.js?v=7"></script>
 </body>
 </html>

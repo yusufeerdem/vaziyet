@@ -3,11 +3,17 @@
 // Değişiklikler veritabanına yazılır; aynı değişiklik canlı kanaldan hem bu panele
 // hem de müşteri sitesine (Gökçekoy) aynı anda ulaşır.
 
-const durum = { villalar: [], talepler: [], hareketler: [], anahtarlar: [], ihale: null, teklifler: [], secili: null, yetkili: false, kanal: null };
+// villalar, bloklar, hareketler ve ihale seçili projenindir; talepler bütün projelerden gelir, ekranda süzülür
+const durum = { projeler: [], proje: null, villalar: [], bloklar: [], blok: null, talepler: [], hareketler: [], anahtarlar: [], ihale: null, teklifler: [], secili: null, yetkili: false, kanal: null };
+let tipler = {};        // seçili projenin tipleri: { kod: {ad, oda, brut, net, arsa, fiyat} }
+let butunTipler = [];   // bütün projelerin tipleri
 // Claude'un bağlanacağı MCP sunucusu (Supabase Edge Function). Anahtar adresin sonuna eklenir.
 const MCP_ADRESI = PAFTA_URL + "/functions/v1/vaziyet-mcp/";
 
-const $ = (id) => document.getElementById(id);
+
+const projeBul = (kod = durum.proje) => durum.projeler.find((p) => p.kod === kod);
+const konutSozu = () => (projeBul()?.tur === "villa" ? "villa" : "konut");
+const konutEtiketi = (v) => `${v.no}, ${tipler[v.tip].ad}, ${tipler[v.tip].oda}, ${DURUMLAR[v.durum]}`;
 
 // ---------- Zaman biçimi ----------
 function onceYaz(t) {
@@ -63,40 +69,101 @@ async function uygulamayiBaslat(oturum) {
   $("avatar").textContent = oturum.user.email.slice(0, 1).toUpperCase();
   $("bugun").textContent = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-  const [y, v, t, h] = await Promise.all([
+  const [y, p, k, t] = await Promise.all([
     pafta.from("yetkililer").select("eposta"),
-    pafta.from("villalar").select("*").order("no"),
-    pafta.from("talepler").select("*").order("olusturma", { ascending: false }).limit(50),
-    pafta.from("hareketler").select("*").order("zaman", { ascending: false }).limit(15),
+    pafta.from("projeler").select("*").order("sira"),
+    pafta.from("tipler").select("*").order("sira"),
+    pafta.from("talepler").select("*").order("olusturma", { ascending: false }).limit(200),
   ]);
-  if (v.error) { bildir("Villa listesi alınamadı: " + v.error.message); return; }
+  if (p.error || k.error) { bildir("Projeler alınamadı: " + (p.error || k.error).message); return; }
   durum.yetkili = (y.data || []).length > 0;
-  durum.villalar = v.data;
+  durum.projeler = p.data;
+  butunTipler = k.data;
   durum.talepler = t.data || [];
-  durum.hareketler = h.data || [];
   $("yetkiUyari").hidden = durum.yetkili;
+  $("projeSecimi").innerHTML = durum.projeler.map((x) => `<option value="${kacis(x.kod)}">${kacis(x.ad)}</option>`).join("");
+  $("anahtarProjesi").innerHTML = `<option value="">Bütün projeler</option>` + $("projeSecimi").innerHTML;
 
+  await projeyiAc(ilkProje());
+  anahtarlariYukle();
+  canliKanalaBaglan();
+  setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); anahtarlariYukle(); artirmayiCiz(); }, 30000);
+}
+
+// ---------- Proje seçimi ----------
+// Önce adresteki ?proje=, sonra bu tarayıcıda en son açılan proje
+function ilkProje() {
+  let son = new URLSearchParams(location.search).get("proje");
+  try { son = son || localStorage.getItem("vaziyet-proje"); } catch { /* depolama kapalı */ }
+  return projeBul(son) ? son : durum.projeler[0].kod;
+}
+
+let acilis = 0;
+async function projeyiAc(kod) {
+  const sira = ++acilis;
+  $("projeSecimi").value = kod;
+  const [v, b, h] = await Promise.all([
+    pafta.from("villalar").select("*").eq("proje", kod).order("no"),
+    pafta.from("bloklar").select("*").eq("proje", kod).order("kod"),
+    pafta.from("hareketler").select("*").eq("proje", kod).order("zaman", { ascending: false }).limit(15),
+  ]);
+  if (sira !== acilis) return;   // bu arada başka proje seçildi
+  if (v.error || b.error) {
+    bildir("Konut listesi alınamadı: " + (v.error || b.error).message);
+    if (durum.proje) $("projeSecimi").value = durum.proje;
+    return;
+  }
+  hizliKutuyuKapat(false);
+  try { localStorage.setItem("vaziyet-proje", kod); } catch { /* depolama kapalı */ }
+  Object.assign(durum, { proje: kod, villalar: v.data, bloklar: b.data, blok: b.data[0]?.kod || null, hareketler: h.data || [], ihale: null, teklifler: [], secili: null });
+  tipler = Object.fromEntries(butunTipler.filter((t) => t.proje === kod).map((t) => [t.kod, t]));
+  oncekiOzet = {};
+  santiyeKirli = false;
+
+  const p = projeBul(), villa = p.tur === "villa";
+  document.title = `${p.ad} · Vaziyet satış paneli`;
+  $("projeSimge").textContent = p.ad.slice(0, 1);
+  $("projeSimge").dataset.proje = p.kod;
+  $("projeAdi").textContent = p.ad;
+  $("projeBilgi").textContent = p.aciklama || "";
+  $("siteBag").href = villa ? p.site + "villalar.html#satis-durumu" : p.site;
+  $("haritaBaslik").textContent = villa ? "Vaziyet planı" : "Bloklar ve daireler";
+  $("haritaIpucu").textContent = villa ? "Durumunu değiştirmek için bir parsel seçin" : "Bloğu seçin, durumunu değiştirmek için daireye dokunun";
+  $("menuHarita").textContent = villa ? "Vaziyet planı" : "Bloklar";
+  $("menuSantiye").hidden = !blokluMu();
+  $("menuArtirma").hidden = $("artirmaKarti").hidden = !villa;
+  $("ornekSorular").innerHTML = (villa ? [
+    "Satışta kaç Poyraz kaldı, hangileri?", "V06'yı rezerve et.", "Satılan villaların toplam değeri ne, en çok hangi tip satılıyor?",
+  ] : [
+    "A blokta satışta kaç Meşe var, hangi katlarda?", "A-101'i rezerve et.", "E blok neden gecikti, ne zaman bitecek?",
+  ]).concat("Bu hafta gelen talepleri özetle, her birine bir dönüş mesajı taslağı yaz.", "İki projenin satışını karşılaştır.")
+    .map((x) => `<li>${x}</li>`).join("");
+
+  suzgeciKur();
   haritayiCiz();
   ozetiCiz();
   talepleriCiz();
   hareketleriCiz();
-  anahtarlariYukle();
-  artirmayiYukle();
-  sec(durum.secili || durum.villalar.find((x) => x.durum === "satista")?.no || "V01");
-  canliKanalaBaglan();
-  setInterval(() => { talepleriCiz(); hareketleriCiz(); duzenleyiciyiCiz(); anahtarlariYukle(); artirmayiCiz(); }, 30000);
+  santiyeyiCiz();
+  if (villa) artirmayiYukle();
+  sec((durum.villalar.find((x) => x.durum === "satista") || durum.villalar[0])?.no);
 }
+
+$("projeSecimi").addEventListener("change", (e) => {
+  if (santiyeKirli && !confirm("Şantiye bilgisindeki değişiklikler kaydedilmedi. Yine de proje değiştirilsin mi?")) { e.target.value = durum.proje; return; }
+  projeyiAc(e.target.value);
+});
 
 // ---------- Özet (KPI kartları) ve tiplere göre dağılım ----------
 let oncekiOzet = {};
 function ozetiCiz() {
   const say = (d, tip) => durum.villalar.filter((v) => v.durum === d && (!tip || v.tip === tip)).length;
   const toplam = durum.villalar.length;
-  const satilanDeger = durum.villalar.filter((v) => v.durum === "satildi").reduce((t, v) => t + TIPLER[v.tip].fiyat, 0);
-  const portfoy = durum.villalar.reduce((t, v) => t + TIPLER[v.tip].fiyat, 0);
+  const satilanDeger = durum.villalar.filter((v) => v.durum === "satildi").reduce((t, v) => t + tipler[v.tip].fiyat, 0);
+  const portfoy = durum.villalar.reduce((t, v) => t + tipler[v.tip].fiyat, 0);
   const yuzde = (n, t) => (n / t * 100).toFixed(1);
   const kartlar = {
-    satista: [say("satista"), `/ ${toplam}`, "Satılabilir villa"],
+    satista: [say("satista"), `/ ${toplam}`, `Satılabilir ${konutSozu()}`],
     rezerve: [say("rezerve"), `/ ${toplam}`, "Ön ödeme bekleyen"],
     satildi: [say("satildi"), `/ ${toplam}`, `Satış oranı %${Math.round(say("satildi") / toplam * 100)}`],
   };
@@ -107,7 +174,7 @@ function ozetiCiz() {
       <p class="kpi-alt">${alt}</p>
     </div>`).join("") + `
     <div class="kart kpi deger${oncekiOzet.deger !== undefined && oncekiOzet.deger !== satilanDeger ? " degisti" : ""}">
-      <p class="kpi-ad"><i aria-hidden="true"></i>Satılan değer</p>
+      <p class="kpi-ad"><i aria-hidden="true"></i>Satılan değer${konutSozu() === "villa" ? "" : " <span>(başlangıç fiyatıyla)</span>"}</p>
       <p class="kpi-deger">₺${(satilanDeger / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}<small>milyon</small></p>
       <div class="kpi-cubuk" aria-label="Portföyün yüzde ${Math.round(satilanDeger / portfoy * 100)} kadarı satıldı">
         <span style="width:${yuzde(satilanDeger, portfoy)}%;background:var(--vurgu)"></span></div>
@@ -115,7 +182,7 @@ function ozetiCiz() {
   oncekiOzet = { satista: kartlar.satista[0], rezerve: kartlar.rezerve[0], satildi: kartlar.satildi[0], deger: satilanDeger };
 
   // Tiplere göre satış dağılımı
-  $("dagilim").innerHTML = Object.entries(TIPLER).map(([tip, t]) => {
+  $("dagilim").innerHTML = Object.entries(tipler).map(([tip, t]) => {
     const n = durum.villalar.filter((v) => v.tip === tip).length;
     return `<div class="dagilim-satir">
       <p class="dagilim-ust"><strong>${t.ad} <span>${t.oda}</span></strong><span>${say("satildi", tip)} / ${n} satıldı</span></p>
@@ -127,6 +194,9 @@ function ozetiCiz() {
 
 // ---------- Vaziyet planı ----------
 function haritayiCiz() {
+  $("lejant").innerHTML = Object.entries(DURUMLAR).map(([k, ad]) => `<li class="${k}"><i></i>${ad}</li>`).join("");
+  bloklariCiz();
+  if (blokluMu()) return;   // bloklu projede plan yerine kesit çizilir (bloklar.js)
   $("harita").innerHTML = planSvg(durum.villalar, { etkilesimli: true, aciklama: "Gökçekoy Villaları vaziyet planı, 24 parsel" });
   $("harita").querySelectorAll(".parsel").forEach((p) => {
     p.addEventListener("click", (e) => { e.stopPropagation(); sec(p.dataset.no); hizliKutuyuAc(p.dataset.no); });
@@ -134,7 +204,6 @@ function haritayiCiz() {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec(p.dataset.no); hizliKutuyuAc(p.dataset.no, true); }
     });
   });
-  $("lejant").innerHTML = Object.entries(DURUMLAR).map(([k, ad]) => `<li class="${k}"><i></i>${ad}</li>`).join("");
 }
 
 // ---------- Parselin üstünde açılan hızlı durum kutusu ----------
@@ -161,7 +230,7 @@ function hizliKutuyuAc(no, klavyeyle) {
   clearTimeout(hizliKapatZamani);
   const k = hizliKutu(), v = durum.villalar.find((x) => x.no === no);
   if (!v) return;
-  const t = TIPLER[v.tip];
+  const t = tipler[v.tip];
   hizliNo = no;
   k.setAttribute("aria-label", `${v.no} için satış durumu`);
   k.innerHTML = `
@@ -187,7 +256,7 @@ function hizliKutuyuAc(no, klavyeyle) {
 function hizliKutuyuYerlestir() {
   const k = $("hizliKutu");
   if (!k || k.hidden || !hizliNo) return;
-  const p = $("harita").querySelector(`.parsel[data-no="${hizliNo}"]`);
+  const p = $("harita").querySelector(`[data-no="${hizliNo}"]`);
   if (!p) return;
   const kart = document.querySelector(".harita-karti").getBoundingClientRect();
   const r = p.getBoundingClientRect(), g = k.offsetWidth, y = k.offsetHeight;
@@ -207,7 +276,7 @@ function hizliKutuyuKapat(odakGeri) {
   const no = hizliNo;
   k.hidden = true; hizliNo = null;
   if (odakGeri && no && k.contains(document.activeElement))
-    $("harita").querySelector(`.parsel[data-no="${no}"]`)?.focus();
+    $("harita").querySelector(`[data-no="${no}"]`)?.focus();
 }
 
 document.addEventListener("click", () => hizliKutuyuKapat(false));
@@ -217,34 +286,36 @@ $("harita").addEventListener("scroll", hizliKutuyuYerlestir, { passive: true });
 
 // Tek bir parselin rengini güncelle (bütün planı yeniden çizmeden)
 function parseliGuncelle(no, parla) {
-  const p = $("harita").querySelector(`.parsel[data-no="${no}"]`);
+  const p = $("harita").querySelector(`[data-no="${no}"]`);
   const v = durum.villalar.find((x) => x.no === no);
   if (!p || !v) return;
   p.classList.remove("satista", "rezerve", "satildi");
   p.classList.add(v.durum);
-  p.setAttribute("aria-label", `${v.no}, ${TIPLER[v.tip].ad}, ${DURUMLAR[v.durum]}`);
-  if (parla) { p.classList.remove("parlama"); void p.getBBox(); p.classList.add("parlama"); }
+  p.setAttribute("aria-label", konutEtiketi(v));
+  if (parla) { p.classList.remove("parlama"); void p.getBoundingClientRect(); p.classList.add("parlama"); }
 }
 
 // ---------- Seçili villa düzenleyicisi ----------
 function sec(no) {
   durum.secili = no;
-  $("harita").querySelectorAll(".parsel").forEach((p) => p.classList.toggle("secili", p.dataset.no === no));
+  $("harita").querySelectorAll("[data-no]").forEach((p) => p.classList.toggle("secili", p.dataset.no === no));
   duzenleyiciyiCiz();
 }
 
 function duzenleyiciyiCiz() {
   const v = durum.villalar.find((x) => x.no === durum.secili);
   if (!v) return;
-  const t = TIPLER[v.tip];
+  const t = tipler[v.tip];
   const kapali = durum.yetkili ? "" : "disabled";
   $("duzenleyici").innerHTML = `
-    <p class="secim-no"><span>Parsel ${v.no}</span><span>${t.oda}</span></p>
-    <h2 id="secimBaslik">${t.ad} villa</h2>
+    <p class="secim-no"><span>${t.arsa ? "Parsel" : "Daire"} ${v.no}</span><span>${t.oda}</span></p>
+    <h2 id="secimBaslik">${t.ad}${t.arsa ? " villa" : ""}</h2>
     <dl class="olculer">
-      <dt>Kapalı alan</dt><dd>${t.kapali} m²</dd>
+      ${t.arsa ? `<dt>Kapalı alan</dt><dd>${t.brut} m²</dd>
       <dt>Arsa</dt><dd>${t.arsa} m²</dd>
-      <dt>Liste fiyatı</dt><dd>${tl(t.fiyat)}</dd>
+      <dt>Liste fiyatı</dt><dd>${tl(t.fiyat)}</dd>` : `<dt>Yeri</dt><dd>${v.blok} blok, ${katAdi(v.kat).toLocaleLowerCase("tr")}</dd>
+      <dt>Brüt / net</dt><dd>${t.brut} / ${t.net} m²</dd>
+      <dt>Başlangıç fiyatı</dt><dd>${tl(t.fiyat)}</dd>`}
     </dl>
     <fieldset class="durum-secici">
       <legend>Satış durumu</legend>
@@ -263,22 +334,24 @@ async function durumuDegistir(no, yeni) {
   if (!v || v.durum === yeni) return;
   const dugmeler = $("duzenleyici").querySelectorAll(".durum-secenek");
   dugmeler.forEach((b) => (b.disabled = true));
-  const { data, error } = await pafta.from("villalar").update({ durum: yeni }).eq("no", no).select().single();
+  const { data, error } = await pafta.from("villalar").update({ durum: yeni }).eq("proje", v.proje).eq("no", no).select().single();
   if (error || !data) {
-    bildir("Değişiklik kaydedilemedi. " + (error ? error.message : "Bu villayı değiştirme yetkiniz yok."));
+    bildir("Değişiklik kaydedilemedi. " + (error ? error.message : "Bu konutu değiştirme yetkiniz yok."));
     duzenleyiciyiCiz();
     return;
   }
   villaGeldi(data, false);
-  bildir(`${no} "${DURUMLAR[yeni]}" olarak kaydedildi. Müşteri sitesi de güncellendi.`);
+  bildir(`${no} "${DURUMLAR[yeni]}" olarak kaydedildi. ${blokluMu() ? "Müşteri sitesindeki sayılar bir dakika içinde güncellenir." : "Müşteri sitesi de güncellendi."}`);
 }
 
 // Veritabanından (kendi değişikliğimiz ya da canlı kanal) gelen villa bilgisini ekrana işle
 function villaGeldi(kayit, parla) {
+  if (kayit.proje !== durum.proje) return;
   const v = durum.villalar.find((x) => x.no === kayit.no);
   if (!v) return;
   const degisti = v.durum !== kayit.durum;
   Object.assign(v, kayit);
+  if (degisti) bloklariCiz();
   parseliGuncelle(v.no, parla && degisti);
   if (hizliNo === v.no && !$("hizliKutu").hidden) hizliKutuyuAc(v.no);
   ozetiCiz();
@@ -286,28 +359,46 @@ function villaGeldi(kayit, parla) {
 }
 
 // ---------- Görüşme talepleri ----------
+function talepKonusu(t) {
+  if (t.villa_no) return "Villa " + kacis(t.villa_no);
+  const tip = butunTipler.find((x) => x.proje === t.proje && x.kod === t.tip);
+  if (tip) return `${kacis(tip.ad)}, ${kacis(tip.oda)}`;
+  return projeBul(t.proje)?.tur === "villa" ? "Villa seçmedi" : "Tip seçmedi";
+}
+
 function talepleriCiz(tazeId) {
   const liste = $("talepListesi");
-  const yeniSayi = durum.talepler.filter((t) => t.durum === "yeni").length;
+  const talepler = durum.talepler.filter((t) => t.proje === durum.proje);
+  const yeniSayi = talepler.filter((t) => t.durum === "yeni").length;
+  // Öteki projede bekleyen yeni talep varsa seçicide adının yanında yazar
+  [...$("projeSecimi").options].forEach((o) => {
+    const n = durum.talepler.filter((t) => t.proje === o.value && t.durum === "yeni").length;
+    o.textContent = projeBul(o.value).ad + (n ? ` (${n} yeni talep)` : "");
+  });
+  const digerYeni = durum.talepler.filter((t) => t.durum === "yeni" && t.proje !== durum.proje).length;
+  $("digerTalep").hidden = !digerYeni;
+  $("digerTalep").textContent = digerYeni;
+  $("digerTalep").title = `Öteki projede ${digerYeni} yeni talep`;
   $("yeniTalepSayisi").hidden = yeniSayi === 0;
   $("yeniTalepSayisi").textContent = `${yeniSayi} yeni`;
   $("menuTalepSayisi").hidden = yeniSayi === 0;
   $("menuTalepSayisi").textContent = yeniSayi;
   if (!durum.yetkili) { liste.innerHTML = `<li class="bos">Talepleri yalnızca yetkili danışmanlar görür.</li>`; return; }
-  if (!durum.talepler.length) {
+  if (!talepler.length) {
     liste.innerHTML = `<li class="bos">Henüz talep yok. Müşteri sitesindeki formdan gelen talepler burada anında görünür.</li>`;
     return;
   }
-  liste.innerHTML = durum.talepler.map((t) => `
+  liste.innerHTML = talepler.map((t) => `
     <li class="talep ${t.durum === "yeni" ? "yeni" : ""} ${t.id === tazeId ? "taze" : ""}">
       <div class="talep-ust"><span class="talep-ad">${kacis(t.ad)}</span><span class="talep-zaman">${onceYaz(t.olusturma)}</span></div>
       <div class="talep-bilgi">
         <a href="tel:${kacis(t.telefon.replace(/[^\d+]/g, ""))}">${kacis(t.telefon)}</a>
         ${t.eposta ? `<span>${kacis(t.eposta)}</span>` : ""}
+        ${t.haber ? `<span>Gelişmeleri e-postayla istiyor</span>` : ""}
       </div>
       ${t.mesaj ? `<p class="talep-mesaj">${kacis(t.mesaj)}</p>` : ""}
       <div class="talep-alt">
-        <span class="villa-etiket">${t.villa_no ? "Villa " + kacis(t.villa_no) : "Villa seçmedi"}</span>
+        <span class="villa-etiket">${talepKonusu(t)}</span>
         <label for="td${kacis(t.id)}" class="gizli">Talep durumu</label>
         <select id="td${kacis(t.id)}" data-id="${kacis(t.id)}">
           <option value="yeni" ${t.durum === "yeni" ? "selected" : ""}>Yeni</option>
@@ -343,7 +434,9 @@ function hareketleriCiz() {
 
 // ---------- Açık artırma ----------
 async function artirmayiYukle() {
-  const { data } = await pafta.from("ihaleler").select("*").order("id", { ascending: false }).limit(1);
+  const proje = durum.proje;
+  const { data } = await pafta.from("ihaleler").select("*").eq("proje", proje).order("id", { ascending: false }).limit(1);
+  if (proje !== durum.proje) return;
   durum.ihale = data?.[0] || null;
   if (durum.ihale && durum.yetkili) {
     const t = await pafta.from("teklifler").select("id, ad, telefon, tutar, olusturma").eq("ihale_id", durum.ihale.id).order("tutar", { ascending: false });
@@ -363,8 +456,8 @@ function kalanSure(bitis) {
 
 function artirmayiCiz(tazeId) {
   const i = durum.ihale;
-  if (!i) { $("artirmaAlt").textContent = "Açık artırma yok."; $("artirmaOzet").innerHTML = ""; $("teklifListesi").innerHTML = ""; return; }
-  const v = durum.villalar.find((x) => x.no === i.villa_no), t = v ? TIPLER[v.tip] : null;
+  if (!i) { $("menuTeklifSayisi").hidden = $("artirmaDurum").hidden = true; $("artirmaAlt").textContent = "Açık artırma yok."; $("artirmaAltDugmeler").innerHTML = ""; $("artirmaOzet").innerHTML = ""; $("teklifListesi").innerHTML = ""; return; }
+  const v = durum.villalar.find((x) => x.no === i.villa_no), t = v ? tipler[v.tip] : null;
   const acik = artirmaAcikMi(i);
   $("artirmaAlt").textContent = `${i.villa_no}${t ? ", " + t.ad : ""}. Başlangıç ${tl(i.baslangic)}, en az ${tl(i.min_artis)} artış.`;
   $("artirmaDurum").hidden = false;
@@ -419,14 +512,14 @@ function artirmayiCiz(tazeId) {
 async function anahtarlariYukle() {
   if (!durum.yetkili) { anahtarlariCiz(); return; }
   const { data, error } = await pafta.from("mcp_anahtarlari")
-    .select("id, ad, onek, olusturma, son_kullanim, iptal").order("olusturma", { ascending: false });
+    .select("id, ad, onek, olusturma, son_kullanim, iptal, projeler").order("olusturma", { ascending: false });
   if (!error) durum.anahtarlar = data;
   anahtarlariCiz();
 }
 
 function anahtarlariCiz() {
   const liste = $("anahtarListesi");
-  $("anahtarFormu").querySelectorAll("input, button").forEach((e) => (e.disabled = !durum.yetkili));
+  $("anahtarFormu").querySelectorAll("input, select, button").forEach((e) => (e.disabled = !durum.yetkili));
   if (!durum.yetkili) { liste.innerHTML = `<li class="bos">Bağlantıları yalnızca yetkili danışmanlar yönetir.</li>`; return; }
   if (!durum.anahtarlar.length) { liste.innerHTML = `<li class="bos">Henüz bağlantı yok. Yukarıdan ilk adresi oluşturun.</li>`; return; }
   liste.innerHTML = durum.anahtarlar.map((a) => `
@@ -434,6 +527,7 @@ function anahtarlariCiz() {
       <div>
         <p class="anahtar-ad">${kacis(a.ad)}</p>
         <p class="anahtar-bilgi"><code>${kacis(a.onek)}…</code>
+          <span>${a.projeler ? a.projeler.map((k) => kacis(projeBul(k)?.ad || k)).join(", ") : "Bütün projeler"}</span>
           ${a.iptal ? "Kapatıldı" : a.son_kullanim ? `Claude son kullanım: ${onceYaz(a.son_kullanim)}` : "Henüz kullanılmadı"}</p>
       </div>
       ${a.iptal ? "" : `<button type="button" class="dugme dugme-ikincil kucuk" data-id="${kacis(a.id)}" aria-label="${kacis(a.ad)} bağlantısını kapat">Kapat</button>`}
@@ -453,7 +547,7 @@ $("anahtarFormu").addEventListener("submit", async (e) => {
   if (ad.length < 2) { bildir("Bağlantıya en az 2 harflik bir ad verin."); e.target.ad.focus(); return; }
   const dugme = e.target.querySelector("button");
   dugme.disabled = true;
-  const { data, error } = await pafta.rpc("mcp_anahtari_olustur", { p_ad: ad });
+  const { data, error } = await pafta.rpc("mcp_anahtari_olustur", { p_ad: ad, p_projeler: e.target.proje.value ? [e.target.proje.value] : null });
   dugme.disabled = false;
   if (error) { bildir("Adres oluşturulamadı: " + error.message); return; }
   e.target.reset();
@@ -485,12 +579,13 @@ function canliKanalaBaglan() {
       if (durum.talepler.some((t) => t.id === p.new.id)) return;
       durum.talepler.unshift(p.new);
       talepleriCiz(p.new.id);
-      bildir(`Yeni görüşme talebi: ${p.new.ad}${p.new.villa_no ? ", villa " + p.new.villa_no : ""}`);
+      bildir(`${projeBul(p.new.proje)?.ad || "Yeni"}, yeni görüşme talebi: ${p.new.ad}${p.new.villa_no ? ", villa " + p.new.villa_no : ""}`);
     })
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "talepler" }, (p) => {
       const t = durum.talepler.find((x) => x.id === p.new.id);
       if (t) { Object.assign(t, p.new); talepleriCiz(); }
     })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "bloklar" }, (p) => blokGeldi(p.new))
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "ihaleler" }, (p) => {
       if (durum.ihale && p.new.id === durum.ihale.id) { durum.ihale = p.new; artirmayiCiz(); }
     })
@@ -503,7 +598,8 @@ function canliKanalaBaglan() {
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "hareketler" }, (p) => {
       if ((p.new.yapan || "").startsWith("Claude"))
-        bildir(`Claude, ${p.new.villa_no} villasını "${DURUMLAR[p.new.yeni_durum]}" yaptı.`);
+        bildir(`Claude, ${projeBul(p.new.proje)?.ad || ""} ${p.new.villa_no} durumunu "${DURUMLAR[p.new.yeni_durum]}" yaptı.`);
+      if (p.new.proje !== durum.proje) return;
       durum.hareketler.unshift(p.new);
       durum.hareketler = durum.hareketler.slice(0, 15);
       hareketleriCiz();

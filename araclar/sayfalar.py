@@ -100,7 +100,7 @@ sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan proje: G�
       <a class="dugme dugme-ikincil" href="{GOKCEKOY}villalar.html#satis-durumu">Canlı satış planı</a></div>
   </div>
 </div></section>
-""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=2"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=2"></script>\n')
+""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=3"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=2"></script>\n')
 
 # ---------- Sık sorulanlar ----------
 SSS = [
