@@ -15,6 +15,8 @@ Tüm içerik hayalidir; gerçek kişi, şirket, marka veya veri kullanılmaz. Po
 |---|---|
 | `index.html` | Ana sayfa: canlı plan (veritabanından), kaydırmalı "Nasıl çalışır" anlatımı, özellikler, canlı rakamlar |
 | `urun.html`, `projeler.html`, `sss.html`, `hakkimizda.html`, `iletisim.html`, `kvkk.html` | İç sayfalar; `araclar/sayfalar.py` ile üretilir |
+| `404.html` | Yanlış adreste görünen sayfa; `araclar/sayfalar.py` üretir, `base` etiketi bağlantıları kök klasöre bağlar |
+| `img/paylasim.jpg` | Bağlantı paylaşılınca çıkan görsel (1200×630) |
 | `panel/` | Satış Paneli: giriş, vaziyet planı (parsele dokununca üstünde açılan hızlı durum kutusu), talepler, açık artırma, hareket kaydı, Claude bağlantısı |
 | `css/temel.css` | Renkler, yazı tipi, düğmeler (panel ve site ortak) |
 | `css/site.css` | Kurumsal site tasarımı |

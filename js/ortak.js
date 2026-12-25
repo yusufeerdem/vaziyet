@@ -25,11 +25,19 @@ function ustMenuyuOlustur() {
       </nav>
     </div>`;
   const dugme = yer.querySelector(".menu-dugme"), menu = yer.querySelector(".ana-menu");
-  dugme.addEventListener("click", () => {
-    const acik = dugme.getAttribute("aria-expanded") === "true";
-    dugme.setAttribute("aria-expanded", String(!acik));
-    menu.classList.toggle("acik", !acik);
-  });
+  // Telefonda menü ekranı kaplar: düğme "Kapat" olur, arkadaki sayfa kaymaz ve klavyeyle gezilmez; Esc kapatır
+  const genis = matchMedia("(min-width: 1100px)");
+  const ayarla = (ac) => {
+    dugme.setAttribute("aria-expanded", String(ac));
+    dugme.textContent = ac ? "Kapat" : "Menü";
+    menu.classList.toggle("acik", ac);
+    document.documentElement.style.overflow = ac ? "hidden" : "";
+    document.querySelectorAll("main, footer").forEach((b) => { b.inert = ac; });
+  };
+  dugme.addEventListener("click", () => ayarla(dugme.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("acik")) { ayarla(false); dugme.focus(); } });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a") && menu.classList.contains("acik")) ayarla(false); });
+  genis.addEventListener("change", () => { if (genis.matches) ayarla(false); });
 }
 
 function altBilgiyiOlustur() {

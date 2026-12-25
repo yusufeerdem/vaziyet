@@ -23,7 +23,7 @@
   --cizgi-guclu: rgba(255, 255, 255, 0.13);
   --metin: #E8EBF1;
   --soluk: #8E97A8;
-  --sonuk: #5F6878;
+  --sonuk: #868FA0;
   --vurgu: #8B9CFF;          /* lavanta mavisi */
   --vurgu-zemin: rgba(139, 156, 255, 0.12);
   /* Satış durumları */
@@ -104,6 +104,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .parsel.satista text { fill: #7BE8B3; }
 .parsel.rezerve rect { fill: rgba(245, 184, 61, .13); stroke: rgba(245, 184, 61, .65); }
 .parsel.rezerve text { fill: #F8CD72; }
+.parsel.bekliyor rect { fill: var(--yuzey-2); stroke: var(--cizgi); }
 .parsel.satildi rect { fill: url(#tarama); stroke: rgba(255,255,255,.14); }
 .parsel.satildi text { fill: var(--sonuk); }
 

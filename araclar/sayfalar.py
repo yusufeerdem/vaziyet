@@ -1,15 +1,26 @@
 # Vaziyet kurumsal sitesinin iç sayfalarını üretir (ortak baş ve son kısım tek yerde).
 # Çalıştırma: python3 araclar/sayfalar.py   (proje klasöründe)
-SURUM = "3"
+SURUM = "4"
 
-def sayfa(dosya, baslik, aciklama, govde, ek_js=""):
+def sayfa(dosya, baslik, aciklama, govde, ek_js="", ek_bas=""):
     html = f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{ek_bas}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{baslik} · Vaziyet</title>
 <meta name="description" content="{aciklama}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Vaziyet">
+<meta property="og:title" content="{baslik} · Vaziyet">
+<meta property="og:description" content="{aciklama}">
+<meta property="og:url" content="https://yusufeerdem.github.io/vaziyet/{dosya}">
+<meta property="og:image" content="https://yusufeerdem.github.io/vaziyet/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vaziyet: konut projeleri için canlı satış paneli">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0E13">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/temel.css?v={SURUM}">
@@ -85,12 +96,12 @@ sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan projeler:
   <p>Vaziyet'in canlı çalıştığı iki proje. Hepsi hayalidir; panel ve siteler gerçekten birbirine bağlıdır.</p>
 </div></section>
 <section class="bolum"><div class="kap vaka">
-  <a href="{GOKCEKOY}"><img src="img/gokcekoy.jpg" alt="Gökçekoy Villaları sitesinin sinematik girişi: koyun kuşbakışı görüntüsü ve slogan" loading="lazy"></a>
+  <a href="{GOKCEKOY}"><img src="img/gokcekoy.jpg?v=2" alt="Gökçekoy Villaları sitesinin girişi: denize açılan salon ve slogan" loading="lazy"></a>
   <div>
     <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Gökçekoy Villaları</h2>
     <p class="kucuk-not" style="margin:.5rem 0 1.5rem">Ege kıyısı, 24 villa, 3 villa tipi</p>
     <div class="metin">
-      <p>Yamaca üç sıra halinde yerleşmiş 24 villalık bir proje. Tanıtım sitesinde villa galerileri, kodla çizilmiş kat planları, taksit hesaplayıcı ve tanıtım filmi bulunuyor.</p>
+      <p>Yamaca üç sıra halinde yerleşmiş 24 villalık bir proje. Tanıtım sitesinde villa galerileri, mobilyalı 3B kat planları, taksit hesaplayıcı ve tanıtım filmi bulunuyor.</p>
       <p>Satış planı, sayaçlar ve görüşme formu Vaziyet Satış Paneli'ne bağlı. Panelde yapılan her değişiklik sitede aynı saniyede görünüyor.</p>
     </div>
     <dl class="rakamlar" style="margin:2rem 0;grid-template-columns:repeat(2,1fr)">
@@ -118,7 +129,7 @@ sayfa("projeler.html", "Projeler", "Vaziyet Satış Paneli'ni kullanan projeler:
       <a class="dugme dugme-ikincil" href="{YESILSIRT}santiye-durumu.html">Şantiye durumu</a></div>
   </div>
 </div></section>
-""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=3"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=4"></script>\n')
+""", '<script src="js/supabase.js"></script>\n<script src="js/baglanti.js?v=3"></script>\n<script src="js/plan.js?v=2"></script>\n<script src="js/site.js?v=5"></script>\n')
 
 # ---------- Sık sorulanlar ----------
 SSS = [
@@ -248,4 +259,16 @@ sayfa("kvkk.html", "KVKK ve çerezler", "Vaziyet örnek KVKK aydınlatma metni v
   <p>Bu sitede reklam veya izleme çerezi kullanılmaz. Satış paneline giriş yapıldığında oturumun açık kalması için tarayıcıda bir oturum anahtarı saklanır; çıkış yapıldığında silinir.</p>
 </div></section>
 """)
+# ---------- Bulunamayan sayfa ----------
+# GitHub Pages bu dosyayı her derinlikteki yanlış adreste gösterir; base etiketi bağlantıları kök klasöre bağlar
+sayfa("404.html", "Sayfa bulunamadı", "Aradığınız sayfa bulunamadı.", """
+<section class="sayfa-basi"><div class="kap">
+  <h1>Bu sayfa bulunamadı</h1>
+  <p>Adres değişmiş ya da yanlış yazılmış olabilir.</p>
+  <div class="eylemler"><a class="dugme dugme-vurgu" href="index.html">Ana sayfaya dönün</a>
+    <a class="dugme dugme-ikincil" href="projeler.html">Projeleri görün</a></div>
+</div></section>
+""", ek_bas='<base href="/vaziyet/">\n<meta name="robots" content="noindex">\n')
+p404 = open("404.html").read().replace('<a class="atla" href="#icerik">İçeriğe atla</a>\n', "")   # base ile sayfa içi bağlantı ana sayfaya giderdi
+open("404.html", "w").write(p404)
 print("tamam")
