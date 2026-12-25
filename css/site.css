@@ -3,6 +3,9 @@
 .kap { width: min(100% - 2rem, 1180px); margin-inline: auto; }
 @media (min-width: 760px) { .kap { width: min(100% - 4rem, 1180px); } }
 
+/* Renk geçişli başlıkta ş, ç, y kuyrukları kesilmesin */
+.giris-bolum h1 { padding-bottom: .14em; margin-bottom: -.14em; }
+
 /* ---------- Üst menü ---------- */
 .site-ust { position: sticky; top: 0; z-index: 20; background: rgba(11, 14, 19, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--cizgi); }
 .ust-ic { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 1rem; }
